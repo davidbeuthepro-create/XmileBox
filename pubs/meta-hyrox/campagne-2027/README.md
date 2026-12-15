@@ -2,7 +2,7 @@
 
 15 stories 1080×1920 : 3 messages × 5 photos. Cible : novices 25-40 ans autour de la salle. Objectif : séance d'essai gratuite. Pubs en français.
 
-Vue d'ensemble : `planche-campagne-2027.jpg`. Fichiers à charger : `story/`. Nom des fichiers : `M<message>__<photo>`. Fondus haut et bas en noir, légers : la photo reste visible jusque sous les textes, une ombre portée garde les textes lisibles. L'exercice tombe entre le titre et le bouton.
+Vue d'ensemble : `planche-campagne-2027.jpg`. Fichiers à charger : `story/`. Nom des fichiers : `M<message>__<photo>`. Le titre est posé ligne par ligne sur des bandeaux vert Xmile très sombre : lisible quelle que soit la photo, sans assombrir toute l'image. Le surtitre a le même fond. Le bouton reste le seul aplat orange, pour qu'il ressorte. Fondus noirs légers en haut et en bas, ombre portée sous le texte du bas. L'exercice tombe entre le titre et le bouton.
 
 ## Les 3 messages
 

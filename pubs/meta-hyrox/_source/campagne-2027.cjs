@@ -13,6 +13,7 @@ const FONT = (f) => 'file://' + path.join(ROOT, 'src/assets/fonts', f);
 const PHOTO = (f) => 'file://' + (f.includes('/') ? path.join(ROOT, f) : path.join(__dirname, 'photos', f));
 const LOGO_W = 'file://' + path.join(__dirname, 'logo-white.png');
 const C = { orange: '#F97316', green: '#11261F' };
+const BOX = 'rgba(17,38,31,.9)'; // fond des bandeaux du titre : vert Xmile très sombre
 const NB = ' '; // espace insécable avant ? et :
 
 const MESSAGES = [
@@ -23,7 +24,7 @@ const MESSAGES = [
   },
   {
     id: 'M2-mechelen-mars',
-    h: 'Hyrox Mechelen.<br><acc>On te prépare.</acc>', size: 156,
+    h: 'Hyrox Mechelen.<br><acc>On te prépare.</acc>', size: 144,
     sub: 'Même si tu pars de zéro, le coach te prépare semaine après semaine, en groupe.',
   },
   {
@@ -40,10 +41,10 @@ const EYEBROW = 'Cours Hyrox · Débutant, avancé, expert';
 // (négatif = photo remontée) ; w : largeur de la photo en px, la hauteur suit son format.
 // But : l'exercice tombe entre le titre et le bouton.
 const PHOTOS = [
-  { id: 'A-sled-pull-course', file: 'sled-pull-course.jpg', ratio: 2000 / 1125, x: 0, y: 160, w: 1080 },
+  { id: 'A-sled-pull-course', file: 'sled-pull-course.jpg', ratio: 2000 / 1125, x: 0, y: 200, w: 1080 },
   { id: 'B-sled-push', file: 'sled-push.jpg', x: 0.5, y: -40, w: 1080 },
   { id: 'C-skierg', file: 'src/assets/img/crossfit-cours.jpg', x: 0, y: 260, w: 1250 },
-  { id: 'D-wallball-coach', file: 'wallball-coach.jpg', x: 1, y: 250, w: 1280 },
+  { id: 'D-wallball-coach', file: 'wallball-coach.jpg', x: 1, y: 280, w: 1280 },
   { id: 'E-airbike', file: 'airbike-sourire.jpg', x: 0.7, y: 70, w: 1280 },
 ];
 
@@ -51,7 +52,16 @@ const STRIP = ['Parking gratuit sur place', 'Hyrox Training Club officiel'];
 const CTA = "Réserve ta séance d'essai gratuite";
 
 const chevron = `<svg width="0.9em" height="0.9em" viewBox="0 0 24 24" fill="none" stroke="${C.green}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 5 16 12 9 19"/></svg>`;
-const acc = (s) => s.replace(/<acc>/g, '<span class="acc">').replace(/<\/acc>/g, '</span>');
+// Découpe le titre en lignes (<br>) ; <acc>…</acc> met les lignes concernées en orange.
+const lines = (h) => {
+  let on = false;
+  return h.split('<br>').map((t) => {
+    if (t.includes('<acc>')) on = true;
+    const l = { t: t.replace(/<\/?acc>/g, ''), acc: on };
+    if (t.includes('</acc>')) on = false;
+    return l;
+  });
+};
 
 function html(m, p) {
   // photo mise à w px de large, recadrée à 1080. Bords fondus en noir s'ils tombent dans le cadre.
@@ -71,12 +81,14 @@ function html(m, p) {
 html,body{width:1080px;height:1920px;overflow:hidden}
 body{background:#000;font-family:Barlow,sans-serif;-webkit-font-smoothing:antialiased;position:relative;color:#fff}
 .ph{position:absolute;left:${-ox}px;top:${p.y}px;height:${h}px;width:${w}px;object-fit:cover;filter:contrast(1.04) saturate(.96);-webkit-mask-image:${mask};mask-image:${mask}}
-.top{position:absolute;inset:0 0 auto 0;height:840px;background:linear-gradient(180deg,rgba(0,0,0,.8) 0,rgba(0,0,0,.6) 300px,rgba(0,0,0,.42) 560px,rgba(0,0,0,.16) 720px,rgba(0,0,0,0) 840px)}
+.top{position:absolute;inset:0 0 auto 0;height:520px;background:linear-gradient(180deg,rgba(0,0,0,.65) 0,rgba(0,0,0,.28) 260px,rgba(0,0,0,0) 520px)}
 .bot{position:absolute;inset:auto 0 0 0;height:920px;background:linear-gradient(0deg,rgba(0,0,0,.88) 0,rgba(0,0,0,.74) 380px,rgba(0,0,0,.5) 640px,rgba(0,0,0,.14) 820px,rgba(0,0,0,0) 920px)}
-.head{position:absolute;left:72px;right:72px;top:290px}
-.eyebrow{text-shadow:0 1px 10px rgba(0,0,0,.7);font:600 30px/1 BarlowC;text-transform:uppercase;letter-spacing:.14em;color:${C.orange};display:flex;align-items:center;gap:.55em;margin-bottom:22px}
+.head{position:absolute;left:72px;right:72px;top:282px}
+.eyebrow{font:600 30px/1 BarlowC;text-transform:uppercase;letter-spacing:.14em;color:${C.orange};display:inline-flex;align-items:center;gap:.55em;margin-bottom:12px;padding:12px 18px;border-radius:6px;background:${BOX}}
 .eyebrow::before{content:"";width:.5em;height:.5em;border-radius:50%;background:${C.orange};flex:none}
-.h{text-shadow:0 2px 22px rgba(0,0,0,.55),0 0 3px rgba(0,0,0,.3);font-family:Bebas;text-transform:uppercase;line-height:.9;font-size:${m.size || 134}px;letter-spacing:.005em}
+/* titre en bandeaux : chaque ligne sur un fond vert très sombre, lisible quelle que soit la photo */
+.h{font-family:Bebas;text-transform:uppercase;font-size:${m.size || 124}px;letter-spacing:.005em;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.ln{display:block;line-height:.86;padding:.13em .17em .03em;background:${BOX}}
 .acc{color:${C.orange}}
 .foot{position:absolute;left:72px;right:72px;bottom:380px;display:flex;flex-direction:column;align-items:flex-start}
 .sub{text-shadow:0 1px 12px rgba(0,0,0,.8),0 0 2px rgba(0,0,0,.5);font-size:36px;line-height:1.3;font-weight:500;color:rgba(255,255,255,.94);max-width:930px}
@@ -89,7 +101,7 @@ body{background:#000;font-family:Barlow,sans-serif;-webkit-font-smoothing:antial
 </style></head><body>
 <img class="ph" src="${PHOTO(p.file)}" alt="">
 <div class="top"></div><div class="bot"></div>
-<div class="head"><div class="eyebrow">${EYEBROW}</div><div class="h">${acc(m.h)}</div></div>
+<div class="head"><div class="eyebrow">${EYEBROW}</div><div class="h">${lines(m.h).map((l) => `<span class="ln${l.acc ? ' acc' : ''}">${l.t}</span>`).join('')}</div></div>
 <div class="foot">
   <p class="sub">${m.sub}</p>
   <div class="row"><span class="cta">${CTA}${chevron}</span><img class="logo" src="${LOGO_W}" alt="Xmile CrossFit"></div>
