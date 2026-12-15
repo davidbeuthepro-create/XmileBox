@@ -24,14 +24,14 @@ Pas de commune sur les visuels ni dans les textes : la page d'arrivée la donne,
 
 ## Les 5 photos
 
-- **A · La course** (sled pull sur une vraie course Hyrox) : montre à quoi ressemble le jour J. La plus forte pour M1 et M2. Photo décalée vers la droite, le panneau de pub flouté sort presque du cadre. À gauche, sous le fondu, la photo est prolongée par un reflet très flouté de son bord : le fondu garde sa taille mais laisse passer l'image au lieu d'un noir plein. Un léger halo garde l'athlète dans la lumière. Ses fondus sont 25 % plus légers que sur les autres photos.
+- **A · La course** (sled pull sur une vraie course Hyrox) : montre à quoi ressemble le jour J. La plus forte pour M1 et M2. Photo un peu zoomée pour couvrir toute la largeur : même fondu en C que les autres photos, l'athlète en entier avec la corde et le traîneau.
 - **B · Le traîneau** (sled push à la box) : la station Hyrox la plus reconnaissable.
 - **C · Le SkiErg** (le coach au SkiErg, logo Xmile au mur) : la première station d'un Hyrox, et la salle bien visible. Un voile sombre doux suit le titre, car la colonne du SkiErg passe derrière les lettres.
 - **D · Le coach** (wall ball, coach derrière) : la preuve visuelle qu'on est encadré.
 - **E · Le sourire** (air bike) : montre que c'est un plaisir, pas une souffrance. La plus rassurante pour un novice.
 
 Retouches :
-- A : la pub tricount en espagnol et les bannières « Fitness Park » sont floutées (marques tierces, et une pub en espagnol n'a rien à faire dans une pub Xmile).
+- A : la pub tricount en espagnol et les bannières « Fitness Park » sont floutées (marques tierces, et une pub en espagnol n'a rien à faire dans une pub Xmile). Flou gaussien seul, sans voile, pour qu'on y voie un arrière-plan hors focus plutôt qu'une zone masquée.
 - B : la seule version disponible fait 640 px de large. Elle est agrandie ×2 par un modèle d'agrandissement (EDSR), plus net qu'un simple agrandissement, mais elle reste un peu moins nette que les autres. Si tu as l'original du photographe, je la refais.
 
 En réserve dans `_source/photos/` : le SkiErg femme (cheveux au vent) et le SkiErg torse nu.

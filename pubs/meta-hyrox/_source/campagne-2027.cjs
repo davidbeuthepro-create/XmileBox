@@ -41,13 +41,9 @@ const EYEBROW = 'Cours Hyrox · Débutant, avancé, expert';
 // (négatif = photo remontée) ; w : largeur de la photo en px, la hauteur suit son format.
 // But : l'exercice tombe entre le titre et le bouton.
 // mask : détourage du sujet et de sa machine (_source/masks/), posé au-dessus du fondu latéral.
-// dx : décale la photo vers la droite. Sous le fondu, la photo est prolongée par un reflet
-// flouté de son bord gauche : le fondu reste de la même taille mais laisse passer l'image.
-// spot : [x, y] centre d'un halo qui laisse le sujet dans la lumière et assombrit les bords.
-// fade : force de tous les fondus et du halo (1 = normal, 0.75 = 25 % plus léger).
 // scrim : voile sombre doux qui suit le titre, pour une machine qui passe derrière les lettres.
 const PHOTOS = [
-  { id: 'A-sled-pull-course', file: 'sled-pull-course.jpg', mask: 'sled-pull-course.png', ratio: 2000 / 1125, x: 0, y: 200, w: 1080, dx: 135, spot: [620, 1000], fade: 0.75 },
+  { id: 'A-sled-pull-course', file: 'sled-pull-course.jpg', mask: 'sled-pull-course.png', ratio: 2000 / 1125, x: 0, y: 110, w: 1250 },
   { id: 'B-sled-push', file: 'sled-push.jpg', mask: 'sled-push.png', x: 0.5, y: 110, w: 1080 },
   { id: 'C-skierg', file: 'src/assets/img/crossfit-cours.jpg', mask: 'crossfit-cours.png', x: 0, y: 260, w: 1250, scrim: 0.55 },
   { id: 'D-wallball-coach', file: 'wallball-coach.jpg', mask: 'wallball-coach.png', x: 1, y: 230, w: 1280 },
@@ -75,14 +71,10 @@ function html(m, p, cut) {
   // photo mise à w px de large, recadrée à 1080. Bords fondus en noir s'ils tombent dans le cadre.
   const w = p.w || 1280;
   const h = Math.round(w * (p.ratio || 1.5));
-  const k = p.fade || 1;
-  const a = (v) => `rgba(0,0,0,${+(v * k).toFixed(3)})`;
-  const ox = Math.round((w - 1080) * p.x) - (p.dx || 0);
+  const ox = Math.round((w - 1080) * p.x);
   const stops = [p.y > 0 ? `transparent 0,#000 ${p.y > 100 ? 300 : 120}px` : '#000 0'];
   stops.push(p.y + h < 1920 ? `#000 ${h - 240}px,transparent ${h}px` : '#000 100%');
-  let mask = `linear-gradient(180deg,${stops.join(',')})`;
-  if (p.dx) mask += `,linear-gradient(90deg,transparent ${p.dx}px,#000 ${p.dx + Math.round(220 * k)}px)`;
-  const vext = [p.y > 0 ? `transparent ${p.y}px,#000 ${p.y + (p.y > 100 ? 300 : 120)}px` : '#000 0', p.y + h < 1920 ? `#000 ${p.y + h - 240}px,transparent ${p.y + h}px` : '#000 100%'].join(',');
+  const mask = `linear-gradient(180deg,${stops.join(',')})`;
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:Bebas;src:url(${FONT('bebas-neue-latin-400-normal.woff2')})}
 @font-face{font-family:Barlow;font-weight:500;src:url(${FONT('barlow-latin-500-normal.woff2')})}
@@ -93,17 +85,12 @@ function html(m, p, cut) {
 html,body{width:1080px;height:1920px;overflow:hidden}
 body{--hb:700px;background:#000;font-family:Barlow,sans-serif;-webkit-font-smoothing:antialiased;position:relative;color:#fff}
 .ph,.cut{position:absolute;left:${-ox}px;top:${p.y}px;height:${h}px;width:${w}px;object-fit:cover;filter:contrast(1.04) saturate(.96);-webkit-mask-image:${mask};mask-image:${mask};-webkit-mask-composite:source-in;mask-composite:intersect}
-.ext{position:absolute;inset:0;filter:blur(40px) brightness(.85);-webkit-mask-image:linear-gradient(180deg,${vext});mask-image:linear-gradient(180deg,${vext})}
-.ext img{position:absolute;top:${p.y}px;height:${h}px;width:${w}px;object-fit:cover}
-.ext .m{left:${-ox - w}px;transform:scaleX(-1)}
-.ext .n{left:${-ox}px}
-.spot{position:absolute;inset:0;background:${p.spot ? `radial-gradient(ellipse 560px 760px at ${p.spot[0]}px ${p.spot[1]}px,rgba(0,0,0,0) 35%,${a(0.6)} 100%)` : 'none'}}
 /* le sujet n'apparaît qu'en dessous du titre : au-dessus, le fondu passe aussi sur lui */
 .cutwrap{position:absolute;inset:0;-webkit-mask-image:linear-gradient(180deg,transparent calc(var(--hb) - 10px),#000 calc(var(--hb) + 70px));mask-image:linear-gradient(180deg,transparent calc(var(--hb) - 10px),#000 calc(var(--hb) + 70px))}
-.side{position:absolute;inset:0;background:linear-gradient(90deg,${a(0.86)} 0,${a(0.74)} 34%,${a(0.46)} 58%,${a(0.14)} 80%,rgba(0,0,0,0) 100%)}
+.side{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.86) 0,rgba(0,0,0,.74) 34%,rgba(0,0,0,.46) 58%,rgba(0,0,0,.14) 80%,rgba(0,0,0,0) 100%)}
 .scrim{position:absolute;inset:0;background:${p.scrim ? `radial-gradient(ellipse 820px calc((var(--hb) - 250px) * .95) at 400px calc((290px + var(--hb)) / 2),rgba(0,0,0,${p.scrim}) 0,rgba(0,0,0,${p.scrim * 0.75}) 50%,rgba(0,0,0,0) 100%)` : 'none'}}
-.top{position:absolute;inset:0 0 auto 0;height:520px;background:linear-gradient(180deg,${a(0.65)} 0,${a(0.28)} 260px,rgba(0,0,0,0) 520px)}
-.bot{position:absolute;inset:auto 0 0 0;height:780px;background:linear-gradient(0deg,${a(0.88)} 0,${a(0.66)} 380px,${a(0.42)} 620px,rgba(0,0,0,0) 780px)}
+.top{position:absolute;inset:0 0 auto 0;height:520px;background:linear-gradient(180deg,rgba(0,0,0,.65) 0,rgba(0,0,0,.28) 260px,rgba(0,0,0,0) 520px)}
+.bot{position:absolute;inset:auto 0 0 0;height:780px;background:linear-gradient(0deg,rgba(0,0,0,.88) 0,rgba(0,0,0,.66) 380px,rgba(0,0,0,.42) 620px,rgba(0,0,0,0) 780px)}
 .head{position:absolute;left:72px;right:72px;top:290px}
 .eyebrow{text-shadow:0 1px 10px rgba(0,0,0,.7);font:600 30px/1 BarlowC;text-transform:uppercase;letter-spacing:.14em;color:${C.orange};display:flex;align-items:center;gap:.55em;margin-bottom:22px}
 .eyebrow::before{content:"";width:.5em;height:.5em;border-radius:50%;background:${C.orange};flex:none}
@@ -119,9 +106,8 @@ body{--hb:700px;background:#000;font-family:Barlow,sans-serif;-webkit-font-smoot
 .strip span{display:flex;align-items:center;gap:10px}
 .strip span::before{content:"";width:9px;height:9px;border-radius:50%;background:${C.orange}}
 </style></head><body>
-${p.dx ? `<div class="ext"><img class="m" src="${PHOTO(p.file)}" alt=""><img class="n" src="${PHOTO(p.file)}" alt=""></div>` : ''}
 <img class="ph" src="${PHOTO(p.file)}" alt="">
-<div class="side"></div><div class="spot"></div><div class="top"></div><div class="scrim"></div>
+<div class="side"></div><div class="top"></div><div class="scrim"></div>
 ${cut ? `<div class="cutwrap"><img class="cut" src="file://${cut}" alt=""></div>` : ''}
 <div class="bot"></div>
 <div class="head"><div class="eyebrow">${EYEBROW}</div><div class="h">${lines(m.h).map((l) => `<span class="ln${l.acc ? ' acc' : ''}">${l.t}</span>`).join('')}</div></div>
