@@ -41,7 +41,8 @@ const EYEBROW = 'Cours Hyrox · Débutant, avancé, expert';
 // (négatif = photo remontée) ; w : largeur de la photo en px, la hauteur suit son format.
 // But : l'exercice tombe entre le titre et le bouton.
 // mask : détourage du sujet et de sa machine (_source/masks/), posé au-dessus du fondu latéral.
-// dx : décale la photo vers la droite (son bord gauche se fond alors dans le noir du fondu).
+// dx : décale la photo vers la droite. Sous le fondu, la photo est prolongée par un reflet
+// flouté de son bord gauche : le fondu reste de la même taille mais laisse passer l'image.
 // spot : [x, y] centre d'un halo qui laisse le sujet dans la lumière et assombrit les bords.
 // fade : force de tous les fondus et du halo (1 = normal, 0.75 = 25 % plus léger).
 // scrim : voile sombre doux qui suit le titre, pour une machine qui passe derrière les lettres.
@@ -81,6 +82,7 @@ function html(m, p, cut) {
   stops.push(p.y + h < 1920 ? `#000 ${h - 240}px,transparent ${h}px` : '#000 100%');
   let mask = `linear-gradient(180deg,${stops.join(',')})`;
   if (p.dx) mask += `,linear-gradient(90deg,transparent ${p.dx}px,#000 ${p.dx + Math.round(220 * k)}px)`;
+  const vext = [p.y > 0 ? `transparent ${p.y}px,#000 ${p.y + (p.y > 100 ? 300 : 120)}px` : '#000 0', p.y + h < 1920 ? `#000 ${p.y + h - 240}px,transparent ${p.y + h}px` : '#000 100%'].join(',');
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:Bebas;src:url(${FONT('bebas-neue-latin-400-normal.woff2')})}
 @font-face{font-family:Barlow;font-weight:500;src:url(${FONT('barlow-latin-500-normal.woff2')})}
@@ -91,6 +93,10 @@ function html(m, p, cut) {
 html,body{width:1080px;height:1920px;overflow:hidden}
 body{--hb:700px;background:#000;font-family:Barlow,sans-serif;-webkit-font-smoothing:antialiased;position:relative;color:#fff}
 .ph,.cut{position:absolute;left:${-ox}px;top:${p.y}px;height:${h}px;width:${w}px;object-fit:cover;filter:contrast(1.04) saturate(.96);-webkit-mask-image:${mask};mask-image:${mask};-webkit-mask-composite:source-in;mask-composite:intersect}
+.ext{position:absolute;inset:0;filter:blur(40px) brightness(.85);-webkit-mask-image:linear-gradient(180deg,${vext});mask-image:linear-gradient(180deg,${vext})}
+.ext img{position:absolute;top:${p.y}px;height:${h}px;width:${w}px;object-fit:cover}
+.ext .m{left:${-ox - w}px;transform:scaleX(-1)}
+.ext .n{left:${-ox}px}
 .spot{position:absolute;inset:0;background:${p.spot ? `radial-gradient(ellipse 560px 760px at ${p.spot[0]}px ${p.spot[1]}px,rgba(0,0,0,0) 35%,${a(0.6)} 100%)` : 'none'}}
 /* le sujet n'apparaît qu'en dessous du titre : au-dessus, le fondu passe aussi sur lui */
 .cutwrap{position:absolute;inset:0;-webkit-mask-image:linear-gradient(180deg,transparent calc(var(--hb) - 10px),#000 calc(var(--hb) + 70px));mask-image:linear-gradient(180deg,transparent calc(var(--hb) - 10px),#000 calc(var(--hb) + 70px))}
@@ -113,6 +119,7 @@ body{--hb:700px;background:#000;font-family:Barlow,sans-serif;-webkit-font-smoot
 .strip span{display:flex;align-items:center;gap:10px}
 .strip span::before{content:"";width:9px;height:9px;border-radius:50%;background:${C.orange}}
 </style></head><body>
+${p.dx ? `<div class="ext"><img class="m" src="${PHOTO(p.file)}" alt=""><img class="n" src="${PHOTO(p.file)}" alt=""></div>` : ''}
 <img class="ph" src="${PHOTO(p.file)}" alt="">
 <div class="side"></div><div class="spot"></div><div class="top"></div><div class="scrim"></div>
 ${cut ? `<div class="cutwrap"><img class="cut" src="file://${cut}" alt=""></div>` : ''}
