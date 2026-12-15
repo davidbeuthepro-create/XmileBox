@@ -1,8 +1,8 @@
 # Campagne Meta Hyrox · début 2027
 
-9 stories 1080×1920 : 3 messages × 3 photos. Cible : novices 25-40 ans autour de Woluwe. Objectif : séance d'essai gratuite. Pubs en français.
+12 stories 1080×1920 : 3 messages × 4 versions (3 photos et la vidéo du hero du site). Cible : novices 25-40 ans autour de Woluwe. Objectif : séance d'essai gratuite. Pubs en français.
 
-Vue d'ensemble : `planche-campagne-2027.jpg`. Fichiers à charger : `story/`. Nom des fichiers : `M<message>__<photo>`.
+Vue d'ensemble : `planche-campagne-2027.jpg`. Fichiers à charger : `story/` (`.jpg` pour les photos, `.mp4` pour la vidéo). Nom des fichiers : `M<message>__<version>`. Fondus haut et bas en noir pour garder l'œil sur l'action.
 
 ## Les 3 messages
 
@@ -12,7 +12,7 @@ Vue d'ensemble : `planche-campagne-2027.jpg`. Fichiers à charger : `story/`. No
 | **M2** | « Hyrox Mechelen. On te prépare. » | Une date et un défi concret | Dépassement de soi, coaching |
 | **M3** | « Jamais fait d'Hyrox ? Parfait. » | Lever la peur du débutant | Coaching, communauté (« en groupe, à ton rythme ») |
 
-Sur les 9 stories, en pied : **Parking gratuit sur place · Locaux nickel · Woluwe, à l'est de Bruxelles**. Parking et propreté rassurent sans être l'accroche. Le prix n'apparaît pas : l'offre, c'est l'essai gratuit.
+Sur les 12 stories, en pied : **Parking gratuit sur place · Locaux nickel · Woluwe, à l'est de Bruxelles**. Parking et propreté rassurent sans être l'accroche. Le prix n'apparaît pas : l'offre, c'est l'essai gratuit.
 
 **Les bonnes résolutions** : on profite du moment, mais sans le mot. En janvier, toutes les salles parlent de résolutions, et le mot fait penser à l'abandon de février. « 2027, l'année de ton premier Hyrox » donne un objectif précis à la place d'une résolution, et reste valable tout le trimestre.
 
@@ -23,6 +23,8 @@ Sur les 9 stories, en pied : **Parking gratuit sur place · Locaux nickel · Wol
 - **A · Le sourire** (air bike) : montre que c'est un plaisir, pas une souffrance. La plus rassurante pour un novice.
 - **B · Le coach** (wall ball, coach derrière) : la preuve visuelle qu'on est encadré. Le wall ball est une vraie station Hyrox.
 - **C · L'énergie** (SkiErg, cheveux au vent) : la plus dynamique, pour arrêter le pouce qui défile. Le SkiErg est la première station d'un Hyrox.
+
+- **D · La vidéo du site** (hero de l'accueil, 7 s, sans son) : même mise en page, la vidéo passe entre le titre et le bouton. Elle s'ouvre sur un membre de dos avec le t-shirt WEAREXMILE devant le public, puis barre, corde, handstand et soulevé de terre. Ce sont des mouvements de CrossFit plus que des stations Hyrox : un novice ne fera pas la différence, un habitué de l'Hyrox si. Ajoute une musique de la bibliothèque Meta dans le Gestionnaire de publicités.
 
 Écartées : la photo de groupe (des enfants sont reconnaissables, à éviter en pub payante, et en story on n'en verrait qu'un tiers) et le SkiErg torse nu (impressionnant pour un habitué, intimidant pour un novice).
 
@@ -44,7 +46,7 @@ Le texte principal s'affiche en légende des Reels (pas dans les Stories, d'où 
 
 ## Réglages conseillés
 
-- **Une campagne, 3 ensembles de publicités** (un par message), mêmes réglages et même budget, chacun avec ses 3 pubs (A, B, C). Tu sais ainsi quel message gagne, puis quelle photo.
+- **Une campagne, 3 ensembles de publicités** (un par message), mêmes réglages et même budget, chacun avec ses 4 pubs (A, B, C, D). Tu sais ainsi quel message gagne, puis quelle version, et si la vidéo bat les photos.
 - **Audience** : 25-40 ans, rayon d'environ 12 km autour de la salle, langue **français** (sinon les néerlandophones voient une pub en français).
 - **Placements** : Stories et Reels seulement, tant qu'on n'a pas les versions carrées. En placements automatiques, Meta recadrerait les stories pour le fil.
 - **Calendrier** : lancement le lundi 4 janvier. Après 7 à 10 jours, on coupe le message et la photo les plus faibles. M2 s'arrête fin février.
@@ -52,7 +54,7 @@ Le texte principal s'affiche en légende des Reels (pas dans les Stories, d'où 
 
 ## À vérifier avant de lancer
 
-- **Droit à l'image** : accord écrit des personnes reconnaissables pour une pub payante (A, B : la membre et le coach, C).
+- **Droit à l'image** : accord écrit des personnes reconnaissables pour une pub payante (A, B : la membre et le coach, C, et les visages de la vidéo D).
 - **Suivi Meta** : toujours pas de pixel Meta dans le code du site. S'il n'est pas dans GTM non plus, Meta optimise à l'aveugle (voir le README du dossier parent).
 - **Photos** : les trois mettent une femme en avant. Meta risque de diffuser surtout auprès des femmes. Si tu veux équilibrer, j'ajoute une photo D avec un homme (par exemple le rameur avec la coach).
 - **Hyrox** : l'usage du nom « Hyrox Mechelen » en pub entre dans tes conditions de partenaire Training Club, à vérifier.
@@ -62,6 +64,6 @@ Le texte principal s'affiche en légende des Reels (pas dans les Stories, d'où 
 Textes et cadrages dans `_source/campagne-2027.cjs`. Depuis la racine du dépôt :
 
 ```
-node pubs/meta-hyrox/_source/campagne-2027.cjs
+node pubs/meta-hyrox/_source/campagne-2027.cjs   # 9 photos et 3 vidéos
 node pubs/meta-hyrox/_source/planche-2027.cjs
 ```
