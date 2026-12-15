@@ -38,11 +38,11 @@ const EYEBROW = 'Cours Hyrox · Débutant, avancé, expert';
 
 // x : cadrage horizontal (0 = bord gauche, 1 = bord droit) ; y : décalage vers le bas en px
 // pour que le visage tombe entre le titre et le bouton ; w : largeur de la photo (1280 par défaut,
-// 1080 pour la montrer en entier quand l'action est étalée en hauteur).
+// 1080 pour la montrer sur toute sa largeur).
 const PHOTOS = [
-  { id: 'A-rameur-coach', file: 'src/assets/img/hyrox-cours.jpg', x: 0.5, y: 280, w: 1080 },
+  { id: 'A-rameur-coach', file: 'src/assets/img/hyrox-cours.jpg', x: 0.4, y: 10, w: 1160 },
   { id: 'B-wallball-coach', file: 'wallball-coach.jpg', x: 1, y: 280 },
-  { id: 'C-skierg', file: 'skierg-femme.jpg', x: 0.55, y: 140 },
+  { id: 'C-skierg', file: 'skierg-femme.jpg', x: 0.5, y: 200, w: 1080 },
 ];
 
 const STRIP = ['Parking gratuit sur place', 'Hyrox Training Club officiel'];
