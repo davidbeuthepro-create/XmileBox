@@ -6,7 +6,7 @@ Vue d'ensemble : `planche-campagne-2027.jpg`. Fichiers à charger : `story/`. No
 
 ## Version claire
 
-Les mêmes 15 stories dans les couleurs claires du site : `story-clair/`, vue d'ensemble `planche-campagne-2027-clair.jpg`. Mêmes textes, mêmes photos, mêmes cadrages. Les fondus en C passent du noir au crème du site (#FBF8F2), avec un léger voile crème sur le décor ; le sujet détouré reste net et en couleurs par-dessus. Titre en vert très foncé (#11261F) avec l'orange en accent, bouton orange à texte blanc et logo orange, comme sur le site. Un halo crème discret passe derrière la phrase du bas, pour qu'elle reste lisible quand elle croise un sujet sombre.
+Les mêmes 15 stories dans les couleurs claires du site : `story-clair/`, vue d'ensemble `planche-campagne-2027-clair.jpg`. Mêmes textes et mêmes photos, mise en page propre à cette version. Un fondu crème posé sur une photo sombre la voile (elle devient grise et laiteuse) : ici, les textes sont sur du crème plein (#FBF8F2), en vert très foncé (#11261F) avec l'orange en accent, et la photo occupe le bas de la story, intacte, sans aucun voile. Son bord haut se fond dans le crème et le sujet détouré déborde par-dessus, comme dans la version sombre. Bouton orange à texte blanc posé sur la photo. Sur la photo A, le spectateur flou au premier plan à gauche est passé dans l'ombre.
 
 À tester contre la version sombre : un ensemble de publicités par version, même message et mêmes photos, pour voir laquelle arrête le mieux le pouce.
 
