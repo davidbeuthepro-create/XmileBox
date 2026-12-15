@@ -9,8 +9,8 @@ pagination:
   alias: l
 permalink: "{{ l.url }}"
 eleventyComputed:
-  title: "{{ l.metaTitle }}"
-  description: "{{ l.metaDesc }}"
+  title: "{{ l.metaTitle | safe }}"
+  description: "{{ l.metaDesc | safe }}"
 ---
 {%- from "partials/macros.njk" import secHead, btn, tlink -%}
 {#- Gabarit unique des pages locales (29 pages), données dans src/_data/locales.json : chaque page a ses propres textes. -#}

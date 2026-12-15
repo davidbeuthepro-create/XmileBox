@@ -1,7 +1,7 @@
 ---
 url: /salle-de-sport-woluwe/
-title: "Salle de Sport Woluwe : Rejoignez Xmile dès aujourd’hui"
-description: "Envie d’une salle de sport à Woluwe qui motive vraiment ? Découvrez nos entraînements, nos coachs experts et réservez votre séance gratuite dès aujourd’hui."
+title: "Salle de sport Woluwe : CrossFit, Hyrox et Pilates · Xmile"
+description: "Salle de sport à Sint-Stevens-Woluwe : CrossFit, Hyrox, haltérophilie et Pilates encadrés par un coach, Free Access dès 7h, parking gratuit. Essai gratuit."
 ---
 
 Salle de sport à Woluwe

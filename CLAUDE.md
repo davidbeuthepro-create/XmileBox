@@ -21,7 +21,7 @@ Refonte du site WordPress actuel en site statique. Source du design et des texte
   - pages existantes recevant le contenu de la maquette : `/crossfit-bruxelles/`, `/crossfit-zaventem/`, `/crossfit-evere/`, `/crossfit-schaerbeek/`, `/crossfit-woluwe/` (page Woluwe-Saint-Lambert de la maquette), `/cours-crossfit-debutant/` (page CrossFit débutant de la maquette) ;
   - nouvelles pages de la maquette : `/crossfit-<commune>/` pour les autres communes de `XM_COMMUNES`, `/hyrox-<commune>/` pour les 13 communes, `/hyrox-debutant/`, `/hyrox-duo/` ;
   - pages actuelles absentes de la maquette, conservées : `/crossfit-ixelles/`, `/crossfit-laeken/`, `/crossfit-saint-gilles/`, `/crossfit-anderlecht/`, `/crossfit-jette/`, `/crossfit-drogenbos/`, `/salle-de-sport-woluwe/`. Gabarit local de la maquette, texte de `_migration/landings/`.
-- Pour toute page qui existe aujourd'hui, title et meta description repris à l'identique depuis le pack.
+- Pour toute page qui existe aujourd'hui, title et meta description repris à l'identique depuis le pack. Exception décidée avec David le 15/12/2026 d'après Search Console (bonne position, peu de clics) : nouveaux title et meta pour `/crossfit-woluwe/`, `/crossfit-evere/`, `/crossfit-zaventem/` et `/salle-de-sport-woluwe/`, début du title conservé. Prochain point avec un export Search Console fin janvier 2027 (titles, communes éloignées).
 - Toutes les pages locales sont liées depuis le pied de page (bloc replié, comme dans la maquette) et figurent dans le sitemap.
 
 ## Stack (décidée, ne pas changer)
