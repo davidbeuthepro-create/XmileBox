@@ -41,10 +41,13 @@ const EYEBROW = 'Cours Hyrox · Débutant, avancé, expert';
 // (négatif = photo remontée) ; w : largeur de la photo en px, la hauteur suit son format.
 // But : l'exercice tombe entre le titre et le bouton.
 // mask : détourage du sujet et de sa machine (_source/masks/), posé au-dessus du fondu latéral.
+// dx : décale la photo vers la droite (son bord gauche se fond alors dans le noir du fondu).
+// spot : [x, y] centre d'un halo qui laisse le sujet dans la lumière et assombrit les bords.
+// scrim : voile sombre doux qui suit le titre, pour une machine qui passe derrière les lettres.
 const PHOTOS = [
-  { id: 'A-sled-pull-course', file: 'sled-pull-course.jpg', mask: 'sled-pull-course.png', ratio: 2000 / 1125, x: 0, y: 200, w: 1080 },
+  { id: 'A-sled-pull-course', file: 'sled-pull-course.jpg', mask: 'sled-pull-course.png', ratio: 2000 / 1125, x: 0, y: 200, w: 1080, dx: 180, spot: [620, 1000] },
   { id: 'B-sled-push', file: 'sled-push.jpg', mask: 'sled-push.png', x: 0.5, y: 110, w: 1080 },
-  { id: 'C-skierg', file: 'src/assets/img/crossfit-cours.jpg', mask: 'crossfit-cours.png', x: 0, y: 260, w: 1250 },
+  { id: 'C-skierg', file: 'src/assets/img/crossfit-cours.jpg', mask: 'crossfit-cours.png', x: 0, y: 260, w: 1250, scrim: 0.55 },
   { id: 'D-wallball-coach', file: 'wallball-coach.jpg', mask: 'wallball-coach.png', x: 1, y: 230, w: 1280 },
   { id: 'E-airbike', file: 'airbike-sourire.jpg', mask: 'airbike-sourire.png', x: 0.7, y: -40, w: 1280 },
 ];
@@ -70,10 +73,11 @@ function html(m, p, cut) {
   // photo mise à w px de large, recadrée à 1080. Bords fondus en noir s'ils tombent dans le cadre.
   const w = p.w || 1280;
   const h = Math.round(w * (p.ratio || 1.5));
-  const ox = Math.round((w - 1080) * p.x);
+  const ox = Math.round((w - 1080) * p.x) - (p.dx || 0);
   const stops = [p.y > 0 ? `transparent 0,#000 ${p.y > 100 ? 300 : 120}px` : '#000 0'];
   stops.push(p.y + h < 1920 ? `#000 ${h - 240}px,transparent ${h}px` : '#000 100%');
-  const mask = `linear-gradient(180deg,${stops.join(',')})`;
+  let mask = `linear-gradient(180deg,${stops.join(',')})`;
+  if (p.dx) mask += `,linear-gradient(90deg,transparent ${p.dx}px,#000 ${p.dx + 220}px)`;
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:Bebas;src:url(${FONT('bebas-neue-latin-400-normal.woff2')})}
 @font-face{font-family:Barlow;font-weight:500;src:url(${FONT('barlow-latin-500-normal.woff2')})}
@@ -82,9 +86,13 @@ function html(m, p, cut) {
 @font-face{font-family:BarlowC;font-weight:700;src:url(${FONT('barlow-condensed-latin-700-normal.woff2')})}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1920px;overflow:hidden}
-body{background:#000;font-family:Barlow,sans-serif;-webkit-font-smoothing:antialiased;position:relative;color:#fff}
-.ph,.cut{position:absolute;left:${-ox}px;top:${p.y}px;height:${h}px;width:${w}px;object-fit:cover;filter:contrast(1.04) saturate(.96);-webkit-mask-image:${mask};mask-image:${mask}}
+body{--hb:700px;background:#000;font-family:Barlow,sans-serif;-webkit-font-smoothing:antialiased;position:relative;color:#fff}
+.ph,.cut{position:absolute;left:${-ox}px;top:${p.y}px;height:${h}px;width:${w}px;object-fit:cover;filter:contrast(1.04) saturate(.96);-webkit-mask-image:${mask};mask-image:${mask};-webkit-mask-composite:source-in;mask-composite:intersect}
+.spot{position:absolute;inset:0;background:${p.spot ? `radial-gradient(ellipse 560px 760px at ${p.spot[0]}px ${p.spot[1]}px,rgba(0,0,0,0) 35%,rgba(0,0,0,.6) 100%)` : 'none'}}
+/* le sujet n'apparaît qu'en dessous du titre : au-dessus, le fondu passe aussi sur lui */
+.cutwrap{position:absolute;inset:0;-webkit-mask-image:linear-gradient(180deg,transparent calc(var(--hb) - 10px),#000 calc(var(--hb) + 70px));mask-image:linear-gradient(180deg,transparent calc(var(--hb) - 10px),#000 calc(var(--hb) + 70px))}
 .side{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.86) 0,rgba(0,0,0,.74) 34%,rgba(0,0,0,.46) 58%,rgba(0,0,0,.14) 80%,rgba(0,0,0,0) 100%)}
+.scrim{position:absolute;inset:0;background:${p.scrim ? `radial-gradient(ellipse 820px calc((var(--hb) - 250px) * .95) at 400px calc((290px + var(--hb)) / 2),rgba(0,0,0,${p.scrim}) 0,rgba(0,0,0,${p.scrim * 0.75}) 50%,rgba(0,0,0,0) 100%)` : 'none'}}
 .top{position:absolute;inset:0 0 auto 0;height:520px;background:linear-gradient(180deg,rgba(0,0,0,.65) 0,rgba(0,0,0,.28) 260px,rgba(0,0,0,0) 520px)}
 .bot{position:absolute;inset:auto 0 0 0;height:780px;background:linear-gradient(0deg,rgba(0,0,0,.88) 0,rgba(0,0,0,.66) 380px,rgba(0,0,0,.42) 620px,rgba(0,0,0,0) 780px)}
 .head{position:absolute;left:72px;right:72px;top:290px}
@@ -103,8 +111,8 @@ body{background:#000;font-family:Barlow,sans-serif;-webkit-font-smoothing:antial
 .strip span::before{content:"";width:9px;height:9px;border-radius:50%;background:${C.orange}}
 </style></head><body>
 <img class="ph" src="${PHOTO(p.file)}" alt="">
-<div class="side"></div><div class="top"></div>
-<img class="cut" src="file://${cut}" alt="">
+<div class="side"></div><div class="spot"></div><div class="top"></div><div class="scrim"></div>
+${cut ? `<div class="cutwrap"><img class="cut" src="file://${cut}" alt=""></div>` : ''}
 <div class="bot"></div>
 <div class="head"><div class="eyebrow">${EYEBROW}</div><div class="h">${lines(m.h).map((l) => `<span class="ln${l.acc ? ' acc' : ''}">${l.t}</span>`).join('')}</div></div>
 <div class="foot">
@@ -121,6 +129,7 @@ body{background:#000;font-family:Barlow,sans-serif;-webkit-font-smoothing:antial
   // sujet détouré : la photo avec le masque comme transparence
   const cuts = {};
   for (const p of PHOTOS) {
+    if (!p.mask) continue;
     cuts[p.id] = path.join(TMP, `cut-${p.id}.png`);
     execFileSync('convert', [PHOTO_PATH(p.file), path.join(__dirname, 'masks', p.mask), '-alpha', 'off', '-compose', 'CopyOpacity', '-composite', cuts[p.id]]);
   }
@@ -133,6 +142,8 @@ body{background:#000;font-family:Barlow,sans-serif;-webkit-font-smoothing:antial
       const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
       await page.goto('file://' + file);
       await page.evaluate(() => document.fonts.ready);
+      // bas du titre mesuré dans la page : le sujet détouré commence juste en dessous
+      await page.evaluate(() => document.body.style.setProperty('--hb', Math.round(document.querySelector('.h').getBoundingClientRect().bottom) + 'px'));
       await page.waitForTimeout(150);
       const png = path.join(TMP, name + '.png');
       await page.screenshot({ path: png });

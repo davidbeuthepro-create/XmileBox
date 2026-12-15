@@ -2,7 +2,7 @@
 
 15 stories 1080×1920 : 3 messages × 5 photos. Cible : novices 25-40 ans autour de la salle. Objectif : séance d'essai gratuite. Pubs en français.
 
-Vue d'ensemble : `planche-campagne-2027.jpg`. Fichiers à charger : `story/`. Nom des fichiers : `M<message>__<photo>`. Un fondu noir part de la gauche, sous les textes, et passe **derrière** l'athlète et sa machine : le sujet est détouré et posé par-dessus, il reste lumineux pendant que le décor s'assombrit. Les textes restent lisibles sans bandeau. Un fondu léger en haut (interface des Stories) et un fondu en bas, sous le bouton, qui assombrit un peu le bas du sujet pour que le texte s'y lise. L'exercice tombe entre le titre et le bouton.
+Vue d'ensemble : `planche-campagne-2027.jpg`. Fichiers à charger : `story/`. Nom des fichiers : `M<message>__<photo>`. Un fondu noir part de la gauche, sous les textes, et passe **derrière** l'athlète et sa machine : le sujet est détouré et posé par-dessus, il reste lumineux pendant que le décor s'assombrit. Les textes restent lisibles sans bandeau. Un fondu léger en haut (interface des Stories) et un fondu en bas, sous le bouton, qui assombrit un peu le bas du sujet pour que le texte s'y lise. L'exercice tombe entre le titre et le bouton. Le sujet détouré n'apparaît que sous le titre : ce qui monte derrière les lettres (le haut du SkiErg, une main, un câble) reste sous le fondu, les lettres se lisent toujours sur un fond sombre.
 
 ## Les 3 messages
 
@@ -24,9 +24,9 @@ Pas de commune sur les visuels ni dans les textes : la page d'arrivée la donne,
 
 ## Les 5 photos
 
-- **A · La course** (sled pull sur une vraie course Hyrox) : montre à quoi ressemble le jour J. La plus forte pour M1 et M2.
+- **A · La course** (sled pull sur une vraie course Hyrox) : montre à quoi ressemble le jour J. La plus forte pour M1 et M2. Photo décalée vers la droite : son bord gauche se fond dans le noir, un halo garde l'athlète dans la lumière. La corde à ses pieds et le panneau de pub sortent du cadre.
 - **B · Le traîneau** (sled push à la box) : la station Hyrox la plus reconnaissable.
-- **C · Le SkiErg** (le coach au SkiErg, logo Xmile au mur) : la première station d'un Hyrox, et la salle bien visible.
+- **C · Le SkiErg** (le coach au SkiErg, logo Xmile au mur) : la première station d'un Hyrox, et la salle bien visible. Un voile sombre doux suit le titre, car la colonne du SkiErg passe derrière les lettres.
 - **D · Le coach** (wall ball, coach derrière) : la preuve visuelle qu'on est encadré.
 - **E · Le sourire** (air bike) : montre que c'est un plaisir, pas une souffrance. La plus rassurante pour un novice.
 
