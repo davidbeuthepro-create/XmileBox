@@ -12,12 +12,14 @@ const F = (f) => 'file://' + path.join(ROOT, 'src/assets/fonts', f);
 const MSG = [
   ['M1-objectif-2027', 'M1 · Objectif 2027', "L'élan de janvier, sans le mot « résolution »"],
   ['M2-mechelen-mars', 'M2 · Hyrox Mechelen', 'Une date, un défi concret. Jusqu\'à fin février'],
-  ['M3-jamais-fait', 'M3 · Jamais fait ? Parfait', 'Lever la peur du débutant'],
+  ['M3-jamais-fait', 'M3 · Jamais fait\u00a0? Parfait', 'Lever la peur du débutant'],
 ];
 const PH = [
-  ['A-rameur-coach', 'A · Le cours'],
-  ['B-wallball-coach', 'B · Le coach'],
-  ['C-skierg', "C · L'énergie"],
+  ['A-sled-pull-course', 'A · La course'],
+  ['B-sled-push', 'B · Le traîneau'],
+  ['C-skierg', 'C · Le SkiErg'],
+  ['D-wallball-coach', 'D · Le coach'],
+  ['E-airbike', 'E · Le sourire'],
 ];
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
@@ -25,7 +27,7 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:Barlow;font-weight:500;src:url(${F('barlow-latin-500-normal.woff2')})}
 @font-face{font-family:BarlowC;font-weight:600;src:url(${F('barlow-condensed-latin-600-normal.woff2')})}
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1450px;background:#FBF8F2;color:#11261F;font-family:Barlow,sans-serif;padding:56px 56px 64px}
+body{width:2010px;background:#FBF8F2;color:#11261F;font-family:Barlow,sans-serif;padding:56px 56px 64px}
 h1{font:400 80px/1 Bebas;text-transform:uppercase}
 h1 span{color:#E0610A}
 .lead{font-size:24px;margin:12px 0 36px;color:#2A3B35;font-weight:500}
@@ -35,10 +37,10 @@ td{vertical-align:top;padding-bottom:30px}
 .m{width:250px;padding-top:6px}
 .m b{display:block;font:400 40px/1 Bebas;text-transform:uppercase}
 .m span{display:block;font-size:20px;color:#5E6D67;margin-top:8px;font-weight:500}
-img{width:340px;height:604px;border-radius:14px;display:block}
+img{width:310px;height:551px;border-radius:14px;display:block}
 </style></head><body>
-<h1>Hyrox début 2027 · <span>9 stories</span></h1>
-<p class="lead">3 messages × 3 photos. Cible : novices 25-40 ans autour de la salle. Objectif : séance d'essai gratuite.</p>
+<h1>Hyrox début 2027 · <span>15 stories</span></h1>
+<p class="lead">3 messages × 5 photos. Cible : novices 25-40 ans autour de la salle. Objectif : séance d'essai gratuite.</p>
 <table><tr><th></th>${PH.map((p) => `<th>${p[1]}</th>`).join('')}</tr>
 ${MSG.map((m) => `<tr><td class="m"><b>${m[1]}</b><span>${m[2]}</span></td>${PH.map((p) => `<td><img src="file://${path.join(DIR, 'story', `${m[0]}__${p[0]}-1080x1920.jpg`)}" alt=""></td>`).join('')}</tr>`).join('')}
 </table></body></html>`;

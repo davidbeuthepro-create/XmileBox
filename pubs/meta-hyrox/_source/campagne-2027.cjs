@@ -1,4 +1,4 @@
-// Campagne Hyrox début 2027 : 3 messages x 3 photos = 9 stories 1080x1920.
+// Campagne Hyrox début 2027 : 3 messages x 5 photos = 15 stories 1080x1920.
 // Lancer depuis la racine du dépôt : node pubs/meta-hyrox/_source/campagne-2027.cjs
 const { chromium } = require('playwright');
 const path = require('path');
@@ -36,13 +36,15 @@ const MESSAGES = [
 // Même surtitre pour les 3 messages : seul le titre change.
 const EYEBROW = 'Cours Hyrox · Débutant, avancé, expert';
 
-// x : cadrage horizontal (0 = bord gauche, 1 = bord droit) ; y : décalage vers le bas en px
-// pour que le visage tombe entre le titre et le bouton ; w : largeur de la photo (1280 par défaut,
-// 1080 pour la montrer sur toute sa largeur).
+// x : cadrage horizontal (0 = bord gauche, 1 = bord droit) ; y : décalage vertical en px
+// (négatif = photo remontée) ; w : largeur de la photo en px, la hauteur suit son format.
+// But : l'exercice tombe entre le titre et le bouton.
 const PHOTOS = [
-  { id: 'A-rameur-coach', file: 'src/assets/img/hyrox-cours.jpg', x: 0.4, y: 10, w: 1160 },
-  { id: 'B-wallball-coach', file: 'wallball-coach.jpg', x: 1, y: 280 },
-  { id: 'C-skierg', file: 'skierg-femme.jpg', x: 0.5, y: 200, w: 1080 },
+  { id: 'A-sled-pull-course', file: 'sled-pull-course.jpg', ratio: 2000 / 1125, x: 0, y: 160, w: 1080 },
+  { id: 'B-sled-push', file: 'sled-push.jpg', x: 0.5, y: -40, w: 1080 },
+  { id: 'C-skierg', file: 'src/assets/img/crossfit-cours.jpg', x: 0, y: 260, w: 1250 },
+  { id: 'D-wallball-coach', file: 'wallball-coach.jpg', x: 1, y: 250, w: 1280 },
+  { id: 'E-airbike', file: 'airbike-sourire.jpg', x: 0.7, y: 70, w: 1280 },
 ];
 
 const STRIP = ['Parking gratuit sur place', 'Hyrox Training Club officiel'];
@@ -52,9 +54,13 @@ const chevron = `<svg width="0.9em" height="0.9em" viewBox="0 0 24 24" fill="non
 const acc = (s) => s.replace(/<acc>/g, '<span class="acc">').replace(/<\/acc>/g, '</span>');
 
 function html(m, p) {
-  // photo 2:3 mise à w px de large (1280 par défaut = 1920 px de haut), recadrée à 1080
+  // photo mise à w px de large, recadrée à 1080. Bords fondus en noir s'ils tombent dans le cadre.
   const w = p.w || 1280;
+  const h = Math.round(w * (p.ratio || 1.5));
   const ox = Math.round((w - 1080) * p.x);
+  const stops = [p.y > 0 ? `transparent 0,#000 ${p.y > 100 ? 300 : 120}px` : '#000 0'];
+  stops.push(p.y + h < 1920 ? `#000 ${h - 240}px,transparent ${h}px` : '#000 100%');
+  const mask = `linear-gradient(180deg,${stops.join(',')})`;
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:Bebas;src:url(${FONT('bebas-neue-latin-400-normal.woff2')})}
 @font-face{font-family:Barlow;font-weight:500;src:url(${FONT('barlow-latin-500-normal.woff2')})}
@@ -64,20 +70,20 @@ function html(m, p) {
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1920px;overflow:hidden}
 body{background:#000;font-family:Barlow,sans-serif;-webkit-font-smoothing:antialiased;position:relative;color:#fff}
-.ph{position:absolute;left:${-ox}px;top:${p.y}px;height:${w * 1.5}px;width:${w}px;object-fit:cover;filter:contrast(1.04) saturate(.96);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 ${p.y > 100 ? 300 : 120}px);mask-image:linear-gradient(180deg,transparent 0,#000 ${p.y > 100 ? 300 : 120}px)}
-.top{position:absolute;inset:0 0 auto 0;height:900px;background:linear-gradient(180deg,rgba(0,0,0,.95) 0,rgba(0,0,0,.9) ${p.y}px,rgba(0,0,0,.72) 640px,rgba(0,0,0,0) 900px)}
-.bot{position:absolute;inset:auto 0 0 0;height:940px;background:linear-gradient(0deg,rgba(0,0,0,.95) 0,rgba(0,0,0,.9) 500px,rgba(0,0,0,.68) 680px,rgba(0,0,0,0) 940px)}
+.ph{position:absolute;left:${-ox}px;top:${p.y}px;height:${h}px;width:${w}px;object-fit:cover;filter:contrast(1.04) saturate(.96);-webkit-mask-image:${mask};mask-image:${mask}}
+.top{position:absolute;inset:0 0 auto 0;height:840px;background:linear-gradient(180deg,rgba(0,0,0,.8) 0,rgba(0,0,0,.6) 300px,rgba(0,0,0,.42) 560px,rgba(0,0,0,.16) 720px,rgba(0,0,0,0) 840px)}
+.bot{position:absolute;inset:auto 0 0 0;height:920px;background:linear-gradient(0deg,rgba(0,0,0,.88) 0,rgba(0,0,0,.74) 380px,rgba(0,0,0,.5) 640px,rgba(0,0,0,.14) 820px,rgba(0,0,0,0) 920px)}
 .head{position:absolute;left:72px;right:72px;top:290px}
-.eyebrow{font:600 30px/1 BarlowC;text-transform:uppercase;letter-spacing:.14em;color:${C.orange};display:flex;align-items:center;gap:.55em;margin-bottom:22px}
+.eyebrow{text-shadow:0 1px 10px rgba(0,0,0,.7);font:600 30px/1 BarlowC;text-transform:uppercase;letter-spacing:.14em;color:${C.orange};display:flex;align-items:center;gap:.55em;margin-bottom:22px}
 .eyebrow::before{content:"";width:.5em;height:.5em;border-radius:50%;background:${C.orange};flex:none}
-.h{font-family:Bebas;text-transform:uppercase;line-height:.9;font-size:${m.size || 134}px;letter-spacing:.005em}
+.h{text-shadow:0 2px 22px rgba(0,0,0,.55),0 0 3px rgba(0,0,0,.3);font-family:Bebas;text-transform:uppercase;line-height:.9;font-size:${m.size || 134}px;letter-spacing:.005em}
 .acc{color:${C.orange}}
 .foot{position:absolute;left:72px;right:72px;bottom:380px;display:flex;flex-direction:column;align-items:flex-start}
-.sub{font-size:36px;line-height:1.3;font-weight:500;color:rgba(255,255,255,.94);max-width:930px}
+.sub{text-shadow:0 1px 12px rgba(0,0,0,.8),0 0 2px rgba(0,0,0,.5);font-size:36px;line-height:1.3;font-weight:500;color:rgba(255,255,255,.94);max-width:930px}
 .row{display:flex;align-items:center;justify-content:space-between;align-self:stretch;margin-top:30px}
 .cta{display:inline-flex;align-items:center;gap:.4em;background:${C.orange};color:${C.green};font:700 34px/1 BarlowC;text-transform:uppercase;letter-spacing:.04em;border-radius:999px;padding:24px 34px;white-space:nowrap}
 .logo{width:124px}
-.strip{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:26px;font-size:28px;font-weight:600;color:rgba(255,255,255,.86)}
+.strip{text-shadow:0 1px 10px rgba(0,0,0,.8);display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:26px;font-size:28px;font-weight:600;color:rgba(255,255,255,.86)}
 .strip span{display:flex;align-items:center;gap:10px}
 .strip span::before{content:"";width:9px;height:9px;border-radius:50%;background:${C.orange}}
 </style></head><body>
