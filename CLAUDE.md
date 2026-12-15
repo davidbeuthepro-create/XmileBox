@@ -39,7 +39,8 @@ Refonte du site WordPress actuel en site statique. Source du design et des texte
 - Images : `@11ty/eleventy-img`, AVIF + WebP + JPEG, `srcset`, `width`/`height` toujours renseignés, `loading="lazy"` sauf l'image du hero.
 - Polices auto-hébergées en woff2 (la politique de cookies l'annonce). Aucun appel à Google Fonts.
 - Vidéo de Yannick et Marine : fichier mp4 + sous-titres .vtt auto-hébergés, lecteur en façade. Jamais d'embed YouTube ou Vimeo. Tant que le fichier manque : vignette + [À COMPLÉTER].
-- Copié tel quel dans `_site/` : `robots.txt` (celui du pack).
+- Copié tel quel dans `_site/` : `src/robots.txt`, celui du pack plus la ligne `Content-Signal: search=yes, ai-input=yes, ai-train=yes` (décidé avec David le 15/12/2026 : le contenu peut servir aux moteurs, aux réponses des IA et à leur entraînement).
+- `llms.txt` généré au build (`src/llms.njk`) depuis `src/_data/` : résumé du site pour les assistants IA (coordonnées, cours, horaires, tarifs, pages). Rien à y écrire à la main.
 - `.htaccess` généré au build à partir de `_migration/site/.htaccess` (voir Déploiement pour l'ajout en test).
 - `sitemap.xml` généré au build depuis toutes les pages indexables (voir URLs), avec `<lastmod>`. Il remplace celui du pack. Pages légales exclues.
 - `_migration/` n'est jamais copié dans `_site/`.
@@ -73,7 +74,8 @@ Refonte du site WordPress actuel en site statique. Source du design et des texte
 - Aucun texte dans les images. `alt` descriptif sur chaque image ; photos d'enfants sans visage identifiable.
 - Une page = un dossier + `index.html`. URLs et liens internes avec `/` final.
 - Pages légales : `noindex, follow`, hors sitemap, canonical absolue.
-- JSON-LD `ExerciseGym` sur l'accueil (nom, adresse, téléphone, horaires d'ouverture, URL), alimenté par `site.json`. Jamais d'`AggregateRating` ni de `Review`.
+- JSON-LD : un seul `<script>` par page, construit dans `base.njk` (filtre `schemaGraph`) : `WebPage` partout, `BreadcrumbList` lu dans le fil d'Ariane affiché, et sur l'accueil `WebSite` + `ExerciseGym` (nom, adresse, téléphone, horaires d'ouverture, URL, logo, photo), alimentés par `site.json` (`src/index.11tydata.js`). Jamais d'`AggregateRating` ni de `Review`.
+- Ce `<script>` porte `data-trustindex="1"` : sans lui, le module « rich snippet » de Trustindex injectait sur chaque page une fiche `Product` avec note et avis (constaté le 15/12/2026, étoiles dans Google). Ne pas retirer cet attribut ; les widgets Trustindex se repèrent par `div[data-trustindex]`.
 - Mobile d'abord.
 
 ## Intégrations

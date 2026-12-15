@@ -1,0 +1,55 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+{#- Résumé du site pour les assistants IA (format llms.txt), généré depuis src/_data : toujours à jour avec le site. -#}
+# {{ site.nom | safe }}
+
+> Box de CrossFit, Hyrox, haltérophilie et Pilates à Sint-Stevens-Woluwe, juste à la frontière de Bruxelles, à l'est de la ville. Cours encadrés par un coach, tous niveaux, débutants bienvenus. Séance d'essai gratuite et sans engagement.
+
+- Adresse : {{ site.adresse.rue | safe }} ({{ site.adresse.rueNl | safe }}), {{ site.adresse.ligneVille | safe }}, {{ site.adresse.pays | safe }}
+- Téléphone, WhatsApp et SMS : {{ site.telephone | safe }}
+- Email : {{ site.email | safe }}
+- Ouverture : {% for o in site.ouverture %}{{ o.jours | safe }} {{ o.heures | safe }}{% if not loop.last %} ; {% endif %}{% endfor %}
+- Accès : {% for a in site.acces %}{{ a | safe }}{% if not loop.last %} {% endif %}{% endfor %}
+- Séance d'essai gratuite (adultes) : réservation en ligne sur {{ env.baseUrl }}/seance-essai/. {{ site.essaiMention | safe }}
+- Annuler ou déplacer une séance d'essai : prévenir dès que possible par email, WhatsApp ou SMS
+- Abonnement en ligne : {{ site.boutiqueSportigo | safe }}
+- Instagram : {{ site.instagram | safe }}
+- À la même adresse : Xmile Health Lab (kiné, soins sportifs et récupération), {{ site.healthLab | safe }}
+
+## Cours
+
+{% for c in navigation.cours %}- [{{ c.nom | safe }}]({{ env.baseUrl }}{{ c.href }}) : {{ c.desc | safe }}
+{% endfor %}
+## Horaires des cours
+
+{% for k, b in horaires.blocs %}- {{ b.titre | safe }} : {% for l in b.lignes %}{{ l.jour | safe }} {% for h in l.heures %}{% if not h.startsWith("À COMPLÉTER") %}{{ h | safe }}{% if not loop.last %}, {% endif %}{% endif %}{% endfor %}{% if not loop.last %} ; {% endif %}{% endfor %}
+{% endfor %}
+## Tarifs adultes
+
+{% for f in tarifs.adultes.formules %}- {{ f.nom | safe }} : {{ f.prix | safe }}{% if f.periode %} {{ f.periode | safe }}{% endif %}, {{ f.description | safe }}
+{% endfor %}- {{ tarifs.adultes.partenaires.nom | safe }} ({{ tarifs.adultes.partenaires.description | safe }}) : {{ tarifs.adultes.partenaires.prix | safe }}
+{% for n in tarifs.adultes.notes %}{% if not n.startsWith("todo:") %}- {{ n | safe }}
+{% endif %}{% endfor %}
+## Tarifs Kids & Teens (6 à 16 ans)
+
+{% for f in tarifs.kids.formules %}- {{ f.nom | safe }} : {{ f.prix | safe }}{% if f.periode %} {{ f.periode | safe }}{% endif %}, {{ f.description | safe }}
+{% endfor %}- {{ tarifs.kids.fratrie.nom | safe }} : {{ tarifs.kids.fratrie.prix | safe }} {{ tarifs.kids.fratrie.periode | safe }}
+- Inscription et cours d'essai : par email ou par téléphone (pas de réservation en ligne)
+{% for n in tarifs.kids.notes %}{% if not n.startsWith("todo:") %}- {{ n | safe }}
+{% endif %}{% endfor %}
+## Pages utiles
+
+- [Séance d'essai gratuite]({{ env.baseUrl }}/seance-essai/) : réserver un premier cours
+- [Notre vision]({{ env.baseUrl }}/notre-vision/) : l'histoire et l'esprit de la box
+- [Team building]({{ env.baseUrl }}/team-building/) : séances pour les entreprises, sur devis
+- [CrossFit pour débutants]({{ env.baseUrl }}/cours-crossfit-debutant/)
+- [Hyrox pour débutants]({{ env.baseUrl }}/hyrox-debutant/)
+- [Hyrox en duo]({{ env.baseUrl }}/hyrox-duo/)
+
+## Optional
+
+{% for l in navigation.locales.crossfit %}{% if l.href != "/cours-crossfit-debutant/" %}- [{{ l.label | safe }}]({{ env.baseUrl }}{{ l.href }})
+{% endif %}{% endfor %}{% for l in navigation.locales.hyrox %}{% if l.href != "/hyrox-debutant/" and l.href != "/hyrox-duo/" %}- [{{ l.label | safe }}]({{ env.baseUrl }}{{ l.href }})
+{% endif %}{% endfor %}

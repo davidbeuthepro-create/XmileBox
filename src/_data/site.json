@@ -13,6 +13,11 @@
     "ligneVille": "1932 Sint-Stevens-Woluwe",
     "parking": "Parking gratuit"
   },
+  "acces": [
+    "En voiture : tu te gares juste devant la box.",
+    "À vélo : plusieurs pistes cyclables passent tout près.",
+    "En bus : des arrêts se trouvent à proximité."
+  ],
   "telephone": "+32 473 55 12 86",
   "telephoneHref": "tel:+32473551286",
   "email": "xmileconcept@gmail.com",

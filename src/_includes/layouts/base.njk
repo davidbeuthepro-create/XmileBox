@@ -17,6 +17,8 @@
 <meta property="og:title" content="{{ title or site.metaDefaut.titre }}">
 <meta property="og:description" content="{{ description or site.metaDefaut.description }}">
 <meta property="og:url" content="{{ env.baseUrl }}{{ page.url }}">
+<meta property="og:image" content="{{ env.baseUrl }}{% imgUrl { src: 'groupe-membres.jpg', widths: [1200] } %}">
+<meta property="og:image:alt" content="Les membres de Xmile CrossFit réunis devant le logo de la box">
 <meta name="theme-color" content="#11261F">
 <link rel="icon" href="/assets/img/favicon/favicon-32.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/favicon/apple-touch-icon.png">
@@ -24,9 +26,9 @@
 <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ assets.css_main }}">
 {% include "partials/consent-head.njk" %}
-{%- if jsonld %}
-<script type="application/ld+json">{{ jsonld | json | safe }}</script>
-{%- endif %}
+{#- data-trustindex="1" : le chargeur Trustindex croit alors sa fiche « Product » déjà présente et n'injecte pas
+    sa note (AggregateRating + Review), interdite sur ce site et contraire aux règles de Google sur les avis. -#}
+<script type="application/ld+json" data-trustindex="1">{{ content | schemaGraph(page.url, title or site.metaDefaut.titre, jsonld) | safe }}</script>
 </head>
 <body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
 <a class="skip" href="#contenu">Aller au contenu</a>

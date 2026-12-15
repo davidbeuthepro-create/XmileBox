@@ -85,6 +85,9 @@ eleventyComputed:
         <h3 class="disp">{{ site.adresse.rue }}</h3>
         <p>{{ site.adresse.ligneVille }} ({{ site.adresse.rueNl }})</p>
         <div class="actions">{{ btn(site.googleFiche, "Itinéraire Google Maps", "light", "", "arrow-up-right", true) }}</div>
+        {%- if l.commune %}{% for s in locales %}{% if s.commune == l.commune and s.course != l.course %}
+        <div>{{ tlink(s.url, ("Le CrossFit" if isH else "L'Hyrox") + " depuis " + l.commune) }}</div>
+        {%- endif %}{% endfor %}{% endif %}
       </article>
     </div>
   </div>

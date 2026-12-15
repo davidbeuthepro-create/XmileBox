@@ -89,7 +89,7 @@
   });
   // Trustindex : connexion préparée dès le chargement de la page, widget chargé quand le navigateur est au repos
   // (donc prêt avant que le visiteur n'arrive au bloc), ou plus tôt s'il s'en approche vite.
-  var ti = $$('[data-trustindex]');
+  var ti = $$('div[data-trustindex]'); // div : le <script> JSON-LD porte aussi data-trustindex (voir base.njk)
   if (ti.length) {
     var pc = document.createElement('link'); pc.rel = 'preconnect'; pc.href = 'https://cdn.trustindex.io'; pc.crossOrigin = ''; document.head.appendChild(pc);
     var tiLoad = function (el) {

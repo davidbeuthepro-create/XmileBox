@@ -1,4 +1,7 @@
+# Content-Signal (contentsignals.org) : le contenu peut servir aux moteurs de recherche,
+# aux réponses des assistants IA et à leur entraînement (choix de David, décembre 2026).
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Disallow: /api/
 
 Sitemap: https://crossfitxmile.com/sitemap.xml

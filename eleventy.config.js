@@ -76,6 +76,38 @@ function picture({ file, alt = '', sizes = '100vw', widths = DEFAULT_WIDTHS, eag
   });
 }
 
+// URL d'une seule image générée (la plus large de widths). JPEG par défaut, format: 'png' pour un logo à fond transparent.
+function imgUrl(o) {
+  const src = path.join(IMG_DIR, o.src);
+  const fmt = o.format || 'jpeg';
+  const opts = { widths: o.widths || [960], formats: [fmt], urlPath: '/assets/img/', outputDir: IMG_CACHE, sharpJpegOptions: { quality: 72 } };
+  pending.push(Image(src, opts));
+  const md = Image.statsSync(src, opts);
+  track(md);
+  return md[fmt][md[fmt].length - 1].url;
+}
+
+// BreadcrumbList à partir du fil d'Ariane affiché (<nav class="crumbs">) : JSON-LD et page toujours d'accord.
+// Les liens vers une ancre (/#cours) sont ignorés : Google les confondrait avec la page elle-même.
+const decode = s => s.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n)).replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+function breadcrumbs(html, base, pageUrl) {
+  const nav = /<nav class="crumbs"[^>]*>([\s\S]*?)<\/nav>/.exec(html || '');
+  if (!nav) return null;
+  const items = [];
+  for (const [, li] of nav[1].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)) {
+    const a = /<a href="([^"]+)"/.exec(li);
+    const name = decode(li.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
+    if (!name || (a && a[1].includes('#'))) continue;
+    items.push({ name, url: a ? base + a[1] : pageUrl });
+  }
+  if (items.length < 2) return null;
+  return {
+    '@type': 'BreadcrumbList',
+    '@id': pageUrl + '#breadcrumb',
+    itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: it.url })),
+  };
+}
+
 // Cadrage laissé dans la maquette (zoom s, décalage x/y en % du cadre) -> object-position approchée
 function framePos(entry, fallback) {
   if (!entry || (!entry.x && !entry.y)) return fallback;
@@ -122,14 +154,29 @@ export default function (eleventyConfig) {
   eleventyConfig.addGlobalData('assets', urls);
 
   eleventyConfig.addShortcode('img', o => picture({ ...o, file: o.src }));
-  // URL d'un JPEG généré (attribut poster d'une vidéo)
-  eleventyConfig.addShortcode('imgUrl', o => {
-    const src = path.join(IMG_DIR, o.src);
-    const opts = { widths: o.widths || [960], formats: ['jpeg'], urlPath: '/assets/img/', outputDir: IMG_CACHE, sharpJpegOptions: { quality: 72 } };
-    pending.push(Image(src, opts));
-    const md = Image.statsSync(src, opts);
-    track(md);
-    return md.jpeg[md.jpeg.length - 1].url;
+  // URL d'un JPEG généré (attribut poster d'une vidéo, image de partage), ou d'un PNG avec format: 'png' (logo)
+  eleventyConfig.addShortcode('imgUrl', imgUrl);
+  // Même fonction pour les fichiers de données (JSON-LD de l'accueil)
+  eleventyConfig.addGlobalData('imgUrl', () => imgUrl);
+
+  // JSON-LD de chaque page, dans un seul <script> : WebPage + BreadcrumbList (lu dans le fil d'Ariane visible) + nœuds propres à la page (accueil)
+  eleventyConfig.addFilter('schemaGraph', (content, url, title, extra) => {
+    const base = env.baseUrl;
+    const pageUrl = base + url;
+    const graph = [];
+    const crumbs = breadcrumbs(content, base, pageUrl);
+    graph.push({
+      '@type': 'WebPage',
+      '@id': pageUrl + '#webpage',
+      url: pageUrl,
+      name: title,
+      inLanguage: 'fr-BE',
+      isPartOf: { '@id': base + '/#website' },
+      ...(crumbs ? { breadcrumb: { '@id': pageUrl + '#breadcrumb' } } : {}),
+    });
+    if (crumbs) graph.push(crumbs);
+    if (extra) graph.push(...(Array.isArray(extra) ? extra : [extra]));
+    return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
   });
   eleventyConfig.addShortcode('slot', o => slotPicture(o));
   eleventyConfig.addShortcode('icon', (name, size, cls) => icon(name, size, cls));

@@ -1,0 +1,14 @@
+{#- Pages locales d'un cours, en liens texte dans la page (elles sont aussi dans le pied de page replié).
+    Variable : localCourse ("crossfit" ou "hyrox"). Les pages débutant et duo sont déjà liées plus haut dans la page. -#}
+{%- from "partials/macros.njk" import secHead, tlink -%}
+{%- set skip = ["/cours-crossfit-debutant/", "/hyrox-debutant/", "/hyrox-duo/"] -%}
+<section class="sec" aria-labelledby="t-local">
+  <div class="wrap">
+    {{ secHead("Ta commune", ("Hyrox" if localCourse == "hyrox" else "CrossFit") + " <span class=\"acc\">près de chez toi</span>", "t-local", "La box est à Sint-Stevens-Woluwe, juste à la frontière de Bruxelles. Retrouve les infos pour venir depuis ta commune.") }}
+    <ul class="loc-links">
+      {%- for l in navigation.locales[localCourse] %}{% if not (l.href in skip) %}
+      <li>{{ tlink(l.href, l.label) }}</li>
+      {%- endif %}{% endfor %}
+    </ul>
+  </div>
+</section>

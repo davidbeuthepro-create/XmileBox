@@ -14,6 +14,7 @@
         <div class="final-facts">
           <div><h3>Adresse</h3><p>{{ site.adresse.rue }} ({{ site.adresse.rueNl }})<br>{{ site.adresse.ligneVille }}<br>{{ site.adresse.parking }}</p></div>
           <div><h3>Ouverture</h3><ul>{% for o in site.ouverture %}<li>{{ o.jours }} : {{ o.heures }}</li>{% endfor %}</ul></div>
+          <div class="final-acces"><h3>Accès</h3><ul>{% for a in site.acces %}<li>{{ a }}</li>{% endfor %}</ul></div>
         </div>
       </div>
       <div class="map" data-map data-src="https://maps.google.com/maps?q={{ site.googleMapsEmbedQuery | urlencode }}&z=15&output=embed" data-title="Plan d'accès : Xmile CrossFit, {{ site.googleMapsEmbedQuery }}">

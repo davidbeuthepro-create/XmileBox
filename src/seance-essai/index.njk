@@ -67,9 +67,9 @@ date: git Last Modified
 {%- set faqItems = [
   { q: "Je ne suis pas assez en forme pour une séance d'essai.", a: "<p>C'est exactement pour ça que la séance est encadrée. Chaque mouvement a une version plus simple, chaque charge s'adapte, et le coach reste avec toi.</p><p>Personne ne te compare aux autres.</p>" },
   { q: "C'est vraiment gratuit ?", a: "<p>Oui, la séance d'essai est gratuite et sans engagement. Si tu continues ensuite, tu choisis ta formule, avec des frais d'inscription uniques de 50 €.</p>" },
-  { q: "Quel cours choisir pour commencer ?", a: "<p>Le CrossFit est la porte d'entrée la plus complète. Si tu as un objectif précis, choisis directement Hyrox ou Haltérophilie.</p>" },
+  { q: "Quel cours choisir pour commencer ?", a: "<p>Le <a href=\"/crossfit/\">CrossFit</a> est la porte d'entrée la plus complète. Si tu as un objectif précis, choisis directement <a href=\"/preparation-hyrox/\">Hyrox</a> ou <a href=\"/halterophilie/\">Haltérophilie</a>.</p>" },
   { q: "Et pour mon enfant ?", a: "<p>Les cours Kids (6-10 ans) et Teens (11-16 ans) ont leurs propres créneaux. Tout est expliqué sur la page <a href=\"/kids-teens/\">Kids &amp; Teens</a>.</p>" },
-  { q: "Je dois annuler, comment faire ?", a: "<p><span class=\"todo\">[À COMPLÉTER : comment annuler ou déplacer une séance d'essai]</span></p>" }
+  { q: "Je dois annuler, comment faire ?", a: "<p>Préviens-nous dès que possible par <a href=\"mailto:" + site.email + "\">email</a>, par WhatsApp ou par SMS au <a href=\"" + site.telephoneHref + "\">" + site.telephone + "</a>, pour annuler ou déplacer ta séance. Un imprévu, ça arrive.</p>" }
 ] -%}
 {% include "partials/faq.njk" %}
 
