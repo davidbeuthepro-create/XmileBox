@@ -10,10 +10,10 @@ const OUT = path.resolve(__dirname, '..', 'campagne-2027', 'story');
 const TMP = path.join(__dirname, '.html');
 const FONT = (f) => 'file://' + path.join(ROOT, 'src/assets/fonts', f);
 // photo : chemin depuis la racine du dépôt s'il contient un /, sinon fichier de _source/photos
-const PHOTO = (f) => 'file://' + (f.includes('/') ? path.join(ROOT, f) : path.join(__dirname, 'photos', f));
+const PHOTO_PATH = (f) => (f.includes('/') ? path.join(ROOT, f) : path.join(__dirname, 'photos', f));
+const PHOTO = (f) => 'file://' + PHOTO_PATH(f);
 const LOGO_W = 'file://' + path.join(__dirname, 'logo-white.png');
 const C = { orange: '#F97316', green: '#11261F' };
-const BOX = 'rgba(17,38,31,.9)'; // fond des bandeaux du titre : vert Xmile très sombre
 const NB = ' '; // espace insécable avant ? et :
 
 const MESSAGES = [
@@ -24,7 +24,7 @@ const MESSAGES = [
   },
   {
     id: 'M2-mechelen-mars',
-    h: 'Hyrox Mechelen.<br><acc>On te prépare.</acc>', size: 144,
+    h: 'Hyrox Mechelen.<br><acc>On te prépare.</acc>', size: 156,
     sub: 'Même si tu pars de zéro, le coach te prépare semaine après semaine, en groupe.',
   },
   {
@@ -40,12 +40,13 @@ const EYEBROW = 'Cours Hyrox · Débutant, avancé, expert';
 // x : cadrage horizontal (0 = bord gauche, 1 = bord droit) ; y : décalage vertical en px
 // (négatif = photo remontée) ; w : largeur de la photo en px, la hauteur suit son format.
 // But : l'exercice tombe entre le titre et le bouton.
+// mask : détourage du sujet et de sa machine (_source/masks/), posé au-dessus du fondu latéral.
 const PHOTOS = [
-  { id: 'A-sled-pull-course', file: 'sled-pull-course.jpg', ratio: 2000 / 1125, x: 0, y: 200, w: 1080 },
-  { id: 'B-sled-push', file: 'sled-push.jpg', x: 0.5, y: -40, w: 1080 },
-  { id: 'C-skierg', file: 'src/assets/img/crossfit-cours.jpg', x: 0, y: 260, w: 1250 },
-  { id: 'D-wallball-coach', file: 'wallball-coach.jpg', x: 1, y: 280, w: 1280 },
-  { id: 'E-airbike', file: 'airbike-sourire.jpg', x: 0.7, y: 70, w: 1280 },
+  { id: 'A-sled-pull-course', file: 'sled-pull-course.jpg', mask: 'sled-pull-course.png', ratio: 2000 / 1125, x: 0, y: 200, w: 1080 },
+  { id: 'B-sled-push', file: 'sled-push.jpg', mask: 'sled-push.png', x: 0.5, y: 110, w: 1080 },
+  { id: 'C-skierg', file: 'src/assets/img/crossfit-cours.jpg', mask: 'crossfit-cours.png', x: 0, y: 260, w: 1250 },
+  { id: 'D-wallball-coach', file: 'wallball-coach.jpg', mask: 'wallball-coach.png', x: 1, y: 230, w: 1280 },
+  { id: 'E-airbike', file: 'airbike-sourire.jpg', mask: 'airbike-sourire.png', x: 0.7, y: -40, w: 1280 },
 ];
 
 const STRIP = ['Parking gratuit sur place', 'Hyrox Training Club officiel'];
@@ -63,7 +64,9 @@ const lines = (h) => {
   });
 };
 
-function html(m, p) {
+// Calques, de bas en haut : photo, fondus latéral et haut, sujet détouré (pas assombri),
+// fondu du bas (sous le bouton), textes.
+function html(m, p, cut) {
   // photo mise à w px de large, recadrée à 1080. Bords fondus en noir s'ils tombent dans le cadre.
   const w = p.w || 1280;
   const h = Math.round(w * (p.ratio || 1.5));
@@ -80,27 +83,29 @@ function html(m, p) {
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1920px;overflow:hidden}
 body{background:#000;font-family:Barlow,sans-serif;-webkit-font-smoothing:antialiased;position:relative;color:#fff}
-.ph{position:absolute;left:${-ox}px;top:${p.y}px;height:${h}px;width:${w}px;object-fit:cover;filter:contrast(1.04) saturate(.96);-webkit-mask-image:${mask};mask-image:${mask}}
+.ph,.cut{position:absolute;left:${-ox}px;top:${p.y}px;height:${h}px;width:${w}px;object-fit:cover;filter:contrast(1.04) saturate(.96);-webkit-mask-image:${mask};mask-image:${mask}}
+.side{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.86) 0,rgba(0,0,0,.74) 34%,rgba(0,0,0,.46) 58%,rgba(0,0,0,.14) 80%,rgba(0,0,0,0) 100%)}
 .top{position:absolute;inset:0 0 auto 0;height:520px;background:linear-gradient(180deg,rgba(0,0,0,.65) 0,rgba(0,0,0,.28) 260px,rgba(0,0,0,0) 520px)}
-.bot{position:absolute;inset:auto 0 0 0;height:920px;background:linear-gradient(0deg,rgba(0,0,0,.88) 0,rgba(0,0,0,.74) 380px,rgba(0,0,0,.5) 640px,rgba(0,0,0,.14) 820px,rgba(0,0,0,0) 920px)}
-.head{position:absolute;left:72px;right:72px;top:282px}
-.eyebrow{font:600 30px/1 BarlowC;text-transform:uppercase;letter-spacing:.14em;color:${C.orange};display:inline-flex;align-items:center;gap:.55em;margin-bottom:12px;padding:12px 18px;border-radius:6px;background:${BOX}}
+.bot{position:absolute;inset:auto 0 0 0;height:780px;background:linear-gradient(0deg,rgba(0,0,0,.88) 0,rgba(0,0,0,.66) 380px,rgba(0,0,0,.42) 620px,rgba(0,0,0,0) 780px)}
+.head{position:absolute;left:72px;right:72px;top:290px}
+.eyebrow{text-shadow:0 1px 10px rgba(0,0,0,.7);font:600 30px/1 BarlowC;text-transform:uppercase;letter-spacing:.14em;color:${C.orange};display:flex;align-items:center;gap:.55em;margin-bottom:22px}
 .eyebrow::before{content:"";width:.5em;height:.5em;border-radius:50%;background:${C.orange};flex:none}
-/* titre en bandeaux : chaque ligne sur un fond vert très sombre, lisible quelle que soit la photo */
-.h{font-family:Bebas;text-transform:uppercase;font-size:${m.size || 124}px;letter-spacing:.005em;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-.ln{display:block;line-height:.86;padding:.13em .17em .03em;background:${BOX}}
+.h{text-shadow:0 2px 24px rgba(0,0,0,.5),0 0 3px rgba(0,0,0,.3);font-family:Bebas;text-transform:uppercase;line-height:.9;font-size:${m.size || 134}px;letter-spacing:.005em}
+.ln{display:block}
 .acc{color:${C.orange}}
 .foot{position:absolute;left:72px;right:72px;bottom:380px;display:flex;flex-direction:column;align-items:flex-start}
-.sub{text-shadow:0 1px 12px rgba(0,0,0,.8),0 0 2px rgba(0,0,0,.5);font-size:36px;line-height:1.3;font-weight:500;color:rgba(255,255,255,.94);max-width:930px}
+.sub{text-shadow:0 1px 12px rgba(0,0,0,.8),0 0 2px rgba(0,0,0,.5);font-size:36px;line-height:1.3;font-weight:500;color:rgba(255,255,255,.94);max-width:760px;text-wrap:balance}
 .row{display:flex;align-items:center;justify-content:space-between;align-self:stretch;margin-top:30px}
 .cta{display:inline-flex;align-items:center;gap:.4em;background:${C.orange};color:${C.green};font:700 34px/1 BarlowC;text-transform:uppercase;letter-spacing:.04em;border-radius:999px;padding:24px 34px;white-space:nowrap}
-.logo{width:124px}
+.logo{width:124px;filter:drop-shadow(0 1px 10px rgba(0,0,0,.6))}
 .strip{text-shadow:0 1px 10px rgba(0,0,0,.8);display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:26px;font-size:28px;font-weight:600;color:rgba(255,255,255,.86)}
 .strip span{display:flex;align-items:center;gap:10px}
 .strip span::before{content:"";width:9px;height:9px;border-radius:50%;background:${C.orange}}
 </style></head><body>
 <img class="ph" src="${PHOTO(p.file)}" alt="">
-<div class="top"></div><div class="bot"></div>
+<div class="side"></div><div class="top"></div>
+<img class="cut" src="file://${cut}" alt="">
+<div class="bot"></div>
 <div class="head"><div class="eyebrow">${EYEBROW}</div><div class="h">${lines(m.h).map((l) => `<span class="ln${l.acc ? ' acc' : ''}">${l.t}</span>`).join('')}</div></div>
 <div class="foot">
   <p class="sub">${m.sub}</p>
@@ -113,12 +118,18 @@ body{background:#000;font-family:Barlow,sans-serif;-webkit-font-smoothing:antial
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   fs.mkdirSync(TMP, { recursive: true });
+  // sujet détouré : la photo avec le masque comme transparence
+  const cuts = {};
+  for (const p of PHOTOS) {
+    cuts[p.id] = path.join(TMP, `cut-${p.id}.png`);
+    execFileSync('convert', [PHOTO_PATH(p.file), path.join(__dirname, 'masks', p.mask), '-alpha', 'off', '-compose', 'CopyOpacity', '-composite', cuts[p.id]]);
+  }
   const browser = await chromium.launch();
   for (const m of MESSAGES) {
     for (const p of PHOTOS) {
       const name = `${m.id}__${p.id}`;
       const file = path.join(TMP, name + '.html');
-      fs.writeFileSync(file, html(m, p));
+      fs.writeFileSync(file, html(m, p, cuts[p.id]));
       const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
       await page.goto('file://' + file);
       await page.evaluate(() => document.fonts.ready);

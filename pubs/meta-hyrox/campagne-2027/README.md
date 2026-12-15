@@ -2,7 +2,7 @@
 
 15 stories 1080×1920 : 3 messages × 5 photos. Cible : novices 25-40 ans autour de la salle. Objectif : séance d'essai gratuite. Pubs en français.
 
-Vue d'ensemble : `planche-campagne-2027.jpg`. Fichiers à charger : `story/`. Nom des fichiers : `M<message>__<photo>`. Le titre est posé ligne par ligne sur des bandeaux vert Xmile très sombre : lisible quelle que soit la photo, sans assombrir toute l'image. Le surtitre a le même fond. Le bouton reste le seul aplat orange, pour qu'il ressorte. Fondus noirs légers en haut et en bas, ombre portée sous le texte du bas. L'exercice tombe entre le titre et le bouton.
+Vue d'ensemble : `planche-campagne-2027.jpg`. Fichiers à charger : `story/`. Nom des fichiers : `M<message>__<photo>`. Un fondu noir part de la gauche, sous les textes, et passe **derrière** l'athlète et sa machine : le sujet est détouré et posé par-dessus, il reste lumineux pendant que le décor s'assombrit. Les textes restent lisibles sans bandeau. Un fondu léger en haut (interface des Stories) et un fondu en bas, sous le bouton, qui assombrit un peu le bas du sujet pour que le texte s'y lise. L'exercice tombe entre le titre et le bouton.
 
 ## Les 3 messages
 
@@ -68,7 +68,7 @@ Le texte principal s'affiche en légende des Reels (pas dans les Stories, d'où 
 
 ## Refaire les visuels
 
-Textes et cadrages dans `_source/campagne-2027.cjs`. Les photos A et B sont déjà retouchées dans `_source/photos/` (`sled-pull-course.jpg`, `sled-push.jpg`). Depuis la racine du dépôt :
+Textes et cadrages dans `_source/campagne-2027.cjs`. Les photos A et B sont déjà retouchées dans `_source/photos/` (`sled-pull-course.jpg`, `sled-push.jpg`). Les détourages sont dans `_source/masks/` (un masque en niveaux de gris par photo, fait avec le modèle ISNet) : pour une nouvelle photo, il faut d'abord son masque. Depuis la racine du dépôt :
 
 ```
 node pubs/meta-hyrox/_source/campagne-2027.cjs
