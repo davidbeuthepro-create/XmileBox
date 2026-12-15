@@ -1,0 +1,47 @@
+CAMPAGNE META HYROX · DÉBUT 2027
+15 stories 1080x1920 : 3 messages x 5 photos (A à E).
+Placements : Stories et Reels. Audience : 25-40 ans, environ 12 km autour de la salle, langue français.
+Une campagne, 3 ensembles de publicités (un par message), chacun avec ses 5 pubs.
+Bouton : Réserver.
+
+Ajouter à chaque lien :
+?utm_source=meta&utm_medium=paid_social&utm_campaign=hyrox_2027&utm_content=<nom du fichier>
+
+
+M1 · OBJECTIF 2027
+Fichiers : M1-objectif-2027__A à E
+Lien : https://crossfitxmile.com/hyrox-debutant/
+
+Texte principal :
+2027, c'est l'année où tu passes la ligne d'arrivée de ton premier Hyrox. Tu pars de zéro ? C'est pour ça qu'on est là : au cours Hyrox, le coach adapte l'allure, les charges et les stations à ton niveau. Ta séance d'essai est gratuite, et le parking aussi.
+
+Titre :
+Ton premier Hyrox, c'est cette année
+
+
+M2 · HYROX MECHELEN (jusqu'à fin février)
+Fichiers : M2-mechelen-mars__A à E
+Lien : https://crossfitxmile.com/preparation-hyrox/
+
+Texte principal :
+Hyrox Mechelen, du 3 au 7 mars à la Nekkerhal. 8 km de course, 8 stations. En duo ou en relais à quatre, c'est le format idéal pour un premier Hyrox. Au cours, le coach te prépare semaine après semaine, même si tu pars de zéro. Ta séance d'essai est gratuite.
+
+Titre :
+Prépare Hyrox Mechelen avec un coach
+
+
+M3 · JAMAIS FAIT ? PARFAIT
+Fichiers : M3-jamais-fait__A à E
+Lien : https://crossfitxmile.com/hyrox-debutant/
+
+Texte principal :
+Jamais fait d'Hyrox ? Parfait, tout le monde a commencé là. Le coach t'apprend chaque station, une par une, et adapte l'allure et les charges à ton niveau. Tu t'entraînes en groupe, à ton rythme. Ta séance d'essai est gratuite. Parking gratuit sur place.
+
+Titre :
+L'Hyrox pour débutants, essai gratuit
+
+
+AVANT DE LANCER
+· Droit à l'image : accord écrit des personnes reconnaissables (voir README).
+· Pixel Meta : à vérifier dans GTM.
+· Hyrox : usage du nom et des photos de course dans tes conditions de partenaire Training Club, à vérifier.

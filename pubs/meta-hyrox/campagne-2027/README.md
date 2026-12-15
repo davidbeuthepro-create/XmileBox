@@ -4,6 +4,16 @@
 
 Vue d'ensemble : `planche-campagne-2027.jpg`. Fichiers à charger : `story/`. Nom des fichiers : `M<message>__<photo>`. Un fondu noir part de la gauche, sous les textes, et passe **derrière** l'athlète et sa machine : le sujet est détouré et posé par-dessus, il reste lumineux pendant que le décor s'assombrit. Les textes restent lisibles sans bandeau. Un fondu léger en haut (interface des Stories) et un fondu en bas, sous le bouton, qui assombrit un peu le bas du sujet pour que le texte s'y lise. L'exercice tombe entre le titre et le bouton. Le sujet détouré n'apparaît que sous le titre : ce qui monte derrière les lettres (le haut du SkiErg, une main, un câble) reste sous le fondu, les lettres se lisent toujours sur un fond sombre.
 
+## Version claire
+
+Les mêmes 15 stories dans les couleurs claires du site : `story-clair/`, vue d'ensemble `planche-campagne-2027-clair.jpg`. Mêmes textes, mêmes photos, mêmes cadrages. Les fondus en C passent du noir au crème du site (#FBF8F2), avec un léger voile crème sur le décor ; le sujet détouré reste net et en couleurs par-dessus. Titre en vert très foncé (#11261F) avec l'orange en accent, bouton orange à texte blanc et logo orange, comme sur le site. Un halo crème discret passe derrière la phrase du bas, pour qu'elle reste lisible quand elle croise un sujet sombre.
+
+À tester contre la version sombre : un ensemble de publicités par version, même message et mêmes photos, pour voir laquelle arrête le mieux le pouce.
+
+## Paquets à envoyer
+
+`textes-meta.txt` reprend les textes à copier dans le gestionnaire de publicités. Les zips (15 stories, planche, textes) ne sont pas dans le dépôt : ils se refont avec `paquet-2027.cjs`.
+
 ## Les 3 messages
 
 Même surtitre sur les 15 stories : **Cours Hyrox · Débutant, avancé, expert**. Seul le titre change d'un message à l'autre.
@@ -73,4 +83,7 @@ Textes et cadrages dans `_source/campagne-2027.cjs`. Les photos A et B sont déj
 ```
 node pubs/meta-hyrox/_source/campagne-2027.cjs
 node pubs/meta-hyrox/_source/planche-2027.cjs
+node pubs/meta-hyrox/_source/paquet-2027.cjs
 ```
+
+Version claire : les mêmes commandes suivies de `clair`.

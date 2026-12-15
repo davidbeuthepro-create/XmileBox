@@ -1,5 +1,6 @@
 // Planche de la campagne 2027 : messages en lignes, photos en colonnes.
-// node pubs/meta-hyrox/_source/planche-2027.cjs
+// node pubs/meta-hyrox/_source/planche-2027.cjs          (version sombre)
+// node pubs/meta-hyrox/_source/planche-2027.cjs clair    (version claire)
 const { chromium } = require('playwright');
 const path = require('path');
 const fs = require('fs');
@@ -7,6 +8,8 @@ const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '../../..');
 const DIR = path.resolve(__dirname, '..', 'campagne-2027');
+const CLAIR = process.argv[2] === 'clair';
+const STORY = CLAIR ? 'story-clair' : 'story';
 const F = (f) => 'file://' + path.join(ROOT, 'src/assets/fonts', f);
 
 const MSG = [
@@ -37,12 +40,12 @@ td{vertical-align:top;padding-bottom:30px}
 .m{width:250px;padding-top:6px}
 .m b{display:block;font:400 40px/1 Bebas;text-transform:uppercase}
 .m span{display:block;font-size:20px;color:#5E6D67;margin-top:8px;font-weight:500}
-img{width:310px;height:551px;border-radius:14px;display:block}
+img{width:310px;height:551px;border-radius:14px;display:block${CLAIR ? ';box-shadow:0 0 0 1px #E8DFD0,0 6px 18px rgba(17,38,31,.08)' : ''}}
 </style></head><body>
-<h1>Hyrox début 2027 · <span>15 stories</span></h1>
+<h1>Hyrox début 2027 · <span>15 stories${CLAIR ? ' · version claire' : ''}</span></h1>
 <p class="lead">3 messages × 5 photos. Cible : novices 25-40 ans autour de la salle. Objectif : séance d'essai gratuite.</p>
 <table><tr><th></th>${PH.map((p) => `<th>${p[1]}</th>`).join('')}</tr>
-${MSG.map((m) => `<tr><td class="m"><b>${m[1]}</b><span>${m[2]}</span></td>${PH.map((p) => `<td><img src="file://${path.join(DIR, 'story', `${m[0]}__${p[0]}-1080x1920.jpg`)}" alt=""></td>`).join('')}</tr>`).join('')}
+${MSG.map((m) => `<tr><td class="m"><b>${m[1]}</b><span>${m[2]}</span></td>${PH.map((p) => `<td><img src="file://${path.join(DIR, STORY, `${m[0]}__${p[0]}-1080x1920.jpg`)}" alt=""></td>`).join('')}</tr>`).join('')}
 </table></body></html>`;
 
 (async () => {
@@ -57,6 +60,7 @@ ${MSG.map((m) => `<tr><td class="m"><b>${m[1]}</b><span>${m[2]}</span></td>${PH.
   const png = path.join(__dirname, '.html', 'planche-2027.png');
   await page.screenshot({ path: png, fullPage: true });
   await browser.close();
-  execFileSync('convert', [png, '-quality', '88', path.join(DIR, 'planche-campagne-2027.jpg')]);
-  console.log('campagne-2027/planche-campagne-2027.jpg');
+  const out = CLAIR ? 'planche-campagne-2027-clair.jpg' : 'planche-campagne-2027.jpg';
+  execFileSync('convert', [png, '-quality', '88', path.join(DIR, out)]);
+  console.log('campagne-2027/' + out);
 })();

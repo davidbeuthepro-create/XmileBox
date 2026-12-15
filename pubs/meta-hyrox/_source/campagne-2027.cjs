@@ -1,19 +1,43 @@
 // Campagne Hyrox début 2027 : 3 messages x 5 photos = 15 stories 1080x1920.
 // Lancer depuis la racine du dépôt : node pubs/meta-hyrox/_source/campagne-2027.cjs
+// Version claire (fondus crème, couleurs du site) : node pubs/meta-hyrox/_source/campagne-2027.cjs clair
 const { chromium } = require('playwright');
 const path = require('path');
 const fs = require('fs');
 const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '../../..');
-const OUT = path.resolve(__dirname, '..', 'campagne-2027', 'story');
+const CLAIR = process.argv[2] === 'clair';
+const OUT = path.resolve(__dirname, '..', 'campagne-2027', CLAIR ? 'story-clair' : 'story');
 const TMP = path.join(__dirname, '.html');
 const FONT = (f) => 'file://' + path.join(ROOT, 'src/assets/fonts', f);
 // photo : chemin depuis la racine du dépôt s'il contient un /, sinon fichier de _source/photos
 const PHOTO_PATH = (f) => (f.includes('/') ? path.join(ROOT, f) : path.join(__dirname, 'photos', f));
 const PHOTO = (f) => 'file://' + PHOTO_PATH(f);
-const LOGO_W = 'file://' + path.join(__dirname, 'logo-white.png');
 const C = { orange: '#F97316', green: '#11261F' };
+// Deux thèmes. f : couleur des fondus (r,g,b). veil : voile sur le décor (pas sur le sujet détouré).
+const T = CLAIR
+  ? {
+      bg: '#FBF8F2', f: '251,248,242', veil: 0.34,
+      side: [0.92, 0.82, 0.52, 0.16], top: [0.8, 0.4], bot: [0.96, 0.9, 0.74], botH: 900,
+      // halo crème derrière la phrase du bas, pour le texte foncé posé sur un sujet sombre
+      subGlow: 'radial-gradient(ellipse 560px 150px at 380px calc(100% - 630px),rgba(251,248,242,.72) 0,rgba(251,248,242,.5) 50%,rgba(251,248,242,0) 100%)',
+      erode: true,
+      photo: 'brightness(1.12) contrast(.96) saturate(.94)', cut: 'brightness(1.06) contrast(1.02)',
+      h: C.green, eyebrow: '#E0610A', sub: '#2A3B35', strip: '#2A3B35', ctaFg: '#FFFFFF',
+      glow: (b, a) => `0 0 ${b}px rgba(251,248,242,${a})`,
+      logo: 'logo-orange.png', logoShadow: 'none',
+    }
+  : {
+      bg: '#000', f: '0,0,0', veil: 0,
+      side: [0.86, 0.74, 0.46, 0.14], top: [0.65, 0.28], bot: [0.88, 0.66, 0.42], botH: 780, subGlow: '', erode: false,
+      photo: 'contrast(1.04) saturate(.96)', cut: 'contrast(1.04) saturate(.96)',
+      h: '#fff', eyebrow: C.orange, sub: 'rgba(255,255,255,.94)', strip: 'rgba(255,255,255,.86)', ctaFg: C.green,
+      glow: (b, a) => `0 ${b > 4 ? 1 : 0}px ${b}px rgba(0,0,0,${a})`,
+      logo: 'logo-white.png', logoShadow: 'drop-shadow(0 1px 10px rgba(0,0,0,.6))',
+    };
+const F = (a) => `rgba(${T.f},${a})`;
+const LOGO = 'file://' + path.join(__dirname, T.logo);
 const NB = ' '; // espace insécable avant ? et :
 
 const MESSAGES = [
@@ -53,7 +77,7 @@ const PHOTOS = [
 const STRIP = ['Parking gratuit sur place', 'Hyrox Training Club officiel'];
 const CTA = "Réserve ta séance d'essai gratuite";
 
-const chevron = `<svg width="0.9em" height="0.9em" viewBox="0 0 24 24" fill="none" stroke="${C.green}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 5 16 12 9 19"/></svg>`;
+const chevron = `<svg width="0.9em" height="0.9em" viewBox="0 0 24 24" fill="none" stroke="${T.ctaFg}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 5 16 12 9 19"/></svg>`;
 // Découpe le titre en lignes (<br>) ; <acc>…</acc> met les lignes concernées en orange.
 const lines = (h) => {
   let on = false;
@@ -83,37 +107,41 @@ function html(m, p, cut) {
 @font-face{font-family:BarlowC;font-weight:700;src:url(${FONT('barlow-condensed-latin-700-normal.woff2')})}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1920px;overflow:hidden}
-body{--hb:700px;background:#000;font-family:Barlow,sans-serif;-webkit-font-smoothing:antialiased;position:relative;color:#fff}
-.ph,.cut{position:absolute;left:${-ox}px;top:${p.y}px;height:${h}px;width:${w}px;object-fit:cover;filter:contrast(1.04) saturate(.96);-webkit-mask-image:${mask};mask-image:${mask};-webkit-mask-composite:source-in;mask-composite:intersect}
+body{--hb:700px;background:${T.bg};font-family:Barlow,sans-serif;-webkit-font-smoothing:antialiased;position:relative;color:#fff}
+.ph,.cut{position:absolute;left:${-ox}px;top:${p.y}px;height:${h}px;width:${w}px;object-fit:cover;filter:${T.photo};-webkit-mask-image:${mask};mask-image:${mask};-webkit-mask-composite:source-in;mask-composite:intersect}
+.cut{filter:${T.cut}}
+.veil{position:absolute;inset:0;background:${F(T.veil)}}
 /* le sujet n'apparaît qu'en dessous du titre : au-dessus, le fondu passe aussi sur lui */
 .cutwrap{position:absolute;inset:0;-webkit-mask-image:linear-gradient(180deg,transparent calc(var(--hb) - 10px),#000 calc(var(--hb) + 70px));mask-image:linear-gradient(180deg,transparent calc(var(--hb) - 10px),#000 calc(var(--hb) + 70px))}
-.side{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.86) 0,rgba(0,0,0,.74) 34%,rgba(0,0,0,.46) 58%,rgba(0,0,0,.14) 80%,rgba(0,0,0,0) 100%)}
-.scrim{position:absolute;inset:0;background:${p.scrim ? `radial-gradient(ellipse 820px calc((var(--hb) - 250px) * .95) at 400px calc((290px + var(--hb)) / 2),rgba(0,0,0,${p.scrim}) 0,rgba(0,0,0,${p.scrim * 0.75}) 50%,rgba(0,0,0,0) 100%)` : 'none'}}
-.top{position:absolute;inset:0 0 auto 0;height:520px;background:linear-gradient(180deg,rgba(0,0,0,.65) 0,rgba(0,0,0,.28) 260px,rgba(0,0,0,0) 520px)}
-.bot{position:absolute;inset:auto 0 0 0;height:780px;background:linear-gradient(0deg,rgba(0,0,0,.88) 0,rgba(0,0,0,.66) 380px,rgba(0,0,0,.42) 620px,rgba(0,0,0,0) 780px)}
+.side{position:absolute;inset:0;background:linear-gradient(90deg,${F(T.side[0])} 0,${F(T.side[1])} 34%,${F(T.side[2])} 58%,${F(T.side[3])} 80%,${F(0)} 100%)}
+.scrim{position:absolute;inset:0;background:${p.scrim ? `radial-gradient(ellipse 820px calc((var(--hb) - 250px) * .95) at 400px calc((290px + var(--hb)) / 2),${F(p.scrim)} 0,${F(p.scrim * 0.75)} 50%,${F(0)} 100%)` : 'none'}}
+.top{position:absolute;inset:0 0 auto 0;height:520px;background:linear-gradient(180deg,${F(T.top[0])} 0,${F(T.top[1])} 260px,${F(0)} 520px)}
+.bot{position:absolute;inset:auto 0 0 0;height:${T.botH}px;background:linear-gradient(0deg,${F(T.bot[0])} 0,${F(T.bot[1])} 380px,${F(T.bot[2])} 620px,${F(0)} ${T.botH}px)}
+.subglow{position:absolute;inset:0;background:${T.subGlow || 'none'}}
 .head{position:absolute;left:72px;right:72px;top:290px}
-.eyebrow{text-shadow:0 1px 10px rgba(0,0,0,.7);font:600 30px/1 BarlowC;text-transform:uppercase;letter-spacing:.14em;color:${C.orange};display:flex;align-items:center;gap:.55em;margin-bottom:22px}
-.eyebrow::before{content:"";width:.5em;height:.5em;border-radius:50%;background:${C.orange};flex:none}
-.h{text-shadow:0 2px 24px rgba(0,0,0,.5),0 0 3px rgba(0,0,0,.3);font-family:Bebas;text-transform:uppercase;line-height:.9;font-size:${m.size || 134}px;letter-spacing:.005em}
+.eyebrow{text-shadow:${T.glow(10, 0.7)};font:600 30px/1 BarlowC;text-transform:uppercase;letter-spacing:.14em;color:${T.eyebrow};display:flex;align-items:center;gap:.55em;margin-bottom:22px}
+.eyebrow::before{content:"";width:.5em;height:.5em;border-radius:50%;background:${T.eyebrow};flex:none}
+.h{color:${T.h};text-shadow:${CLAIR ? `${T.glow(26, 0.9)},${T.glow(6, 0.6)}` : '0 2px 24px rgba(0,0,0,.5),0 0 3px rgba(0,0,0,.3)'};font-family:Bebas;text-transform:uppercase;line-height:.9;font-size:${m.size || 134}px;letter-spacing:.005em}
 .ln{display:block}
 .acc{color:${C.orange}}
 .foot{position:absolute;left:72px;right:72px;bottom:380px;display:flex;flex-direction:column;align-items:flex-start}
-.sub{text-shadow:0 1px 12px rgba(0,0,0,.8),0 0 2px rgba(0,0,0,.5);font-size:36px;line-height:1.3;font-weight:500;color:rgba(255,255,255,.94);max-width:760px;text-wrap:balance}
+.sub{text-shadow:${T.glow(12, 0.8)},${T.glow(2, 0.5)};font-size:36px;line-height:1.3;font-weight:500;color:${T.sub};max-width:760px;text-wrap:balance}
 .row{display:flex;align-items:center;justify-content:space-between;align-self:stretch;margin-top:30px}
-.cta{display:inline-flex;align-items:center;gap:.4em;background:${C.orange};color:${C.green};font:700 34px/1 BarlowC;text-transform:uppercase;letter-spacing:.04em;border-radius:999px;padding:24px 34px;white-space:nowrap}
-.logo{width:124px;filter:drop-shadow(0 1px 10px rgba(0,0,0,.6))}
-.strip{text-shadow:0 1px 10px rgba(0,0,0,.8);display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:26px;font-size:28px;font-weight:600;color:rgba(255,255,255,.86)}
+.cta{display:inline-flex;align-items:center;gap:.4em;background:${C.orange};color:${T.ctaFg};font:700 34px/1 BarlowC;text-transform:uppercase;letter-spacing:.04em;border-radius:999px;padding:24px 34px;white-space:nowrap}
+.logo{width:124px;filter:${T.logoShadow}}
+.strip{text-shadow:${T.glow(10, 0.8)};display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:26px;font-size:28px;font-weight:600;color:${T.strip}}
 .strip span{display:flex;align-items:center;gap:10px}
 .strip span::before{content:"";width:9px;height:9px;border-radius:50%;background:${C.orange}}
 </style></head><body>
 <img class="ph" src="${PHOTO(p.file)}" alt="">
+<div class="veil"></div>
 <div class="side"></div><div class="top"></div><div class="scrim"></div>
 ${cut ? `<div class="cutwrap"><img class="cut" src="file://${cut}" alt=""></div>` : ''}
-<div class="bot"></div>
+<div class="bot"></div><div class="subglow"></div>
 <div class="head"><div class="eyebrow">${EYEBROW}</div><div class="h">${lines(m.h).map((l) => `<span class="ln${l.acc ? ' acc' : ''}">${l.t}</span>`).join('')}</div></div>
 <div class="foot">
   <p class="sub">${m.sub}</p>
-  <div class="row"><span class="cta">${CTA}${chevron}</span><img class="logo" src="${LOGO_W}" alt="Xmile CrossFit"></div>
+  <div class="row"><span class="cta">${CTA}${chevron}</span><img class="logo" src="${LOGO}" alt="Xmile CrossFit"></div>
   <div class="strip">${STRIP.map((s) => `<span>${s}</span>`).join('')}</div>
 </div>
 </body></html>`;
@@ -126,8 +154,11 @@ ${cut ? `<div class="cutwrap"><img class="cut" src="file://${cut}" alt=""></div>
   const cuts = {};
   for (const p of PHOTOS) {
     if (!p.mask) continue;
-    cuts[p.id] = path.join(TMP, `cut-${p.id}.png`);
-    execFileSync('convert', [PHOTO_PATH(p.file), path.join(__dirname, 'masks', p.mask), '-alpha', 'off', '-compose', 'CopyOpacity', '-composite', cuts[p.id]]);
+    cuts[p.id] = path.join(TMP, `cut-${CLAIR ? 'clair-' : ''}${p.id}.png`);
+    const m = path.join(__dirname, 'masks', p.mask);
+    // version claire : masque resserré d'un ou deux px, sinon un liseré du décor sombre se voit sur le crème
+    const mask = T.erode ? ['(', m, '-morphology', 'Erode', 'Disk:2', '-blur', '0x1.2', ')'] : [m];
+    execFileSync('convert', [PHOTO_PATH(p.file), ...mask, '-alpha', 'off', '-compose', 'CopyOpacity', '-composite', cuts[p.id]]);
   }
   const browser = await chromium.launch();
   for (const m of MESSAGES) {
