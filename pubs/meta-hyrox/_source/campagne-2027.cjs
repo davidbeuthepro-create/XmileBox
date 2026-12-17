@@ -55,7 +55,7 @@ const EYEBROW = 'Cours Hyrox · Débutant, avancé, expert';
 // cl : cadrage de la version claire (mêmes clés x, y, w). Le sujet commence juste sous les textes.
 //      vig : [x, y, rx, ry, opacité] ombre posée sous le sujet, pour éteindre un premier plan gênant.
 const PHOTOS = [
-  { id: 'A-sled-pull-course', file: 'sled-pull-course.jpg', mask: 'sled-pull-course.png', ratio: 2000 / 1125, x: 0, y: -10, w: 1420, cl: { x: 0, y: 330, w: 1420, vig: [0, 1780, 560, 900, 0.8] } },
+  { id: 'A-sled-pull-course', file: 'sled-pull-course-x2.jpg', mask: 'sled-pull-course-x2.png', ratio: 2000 / 1125, x: 0, y: -10, w: 1420, cl: { x: 0, y: 330, w: 1420, vig: [0, 1780, 560, 900, 0.8] } },
   { id: 'B-sled-push', file: 'sled-push.jpg', mask: 'sled-push.png', x: 0.5, y: 110, w: 1080, cl: { x: 0.5, y: 360, w: 1100 } },
   { id: 'C-skierg', file: 'src/assets/img/crossfit-cours.jpg', mask: 'crossfit-cours.png', x: 0, y: 260, w: 1250, scrim: 0.55, cl: { x: 0, y: 650, w: 1150 } },
   { id: 'D-wallball-coach', file: 'wallball-coach.jpg', mask: 'wallball-coach.png', x: 1, y: 230, w: 1280, cl: { x: 1, y: 540, w: 1280 } },
