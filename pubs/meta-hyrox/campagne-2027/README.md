@@ -2,11 +2,11 @@
 
 15 stories 1080×1920 : 3 messages × 5 photos. Cible : novices 25-40 ans autour de la salle. Objectif : séance d'essai gratuite. Pubs en français.
 
-Vue d'ensemble : `planche-campagne-2027.jpg`. Fichiers à charger : `story/`. Nom des fichiers : `M<message>__<photo>`. Un fondu noir part de la gauche, sous les textes, et passe **derrière** l'athlète et sa machine : le sujet est détouré et posé par-dessus, il reste lumineux pendant que le décor s'assombrit. Les textes restent lisibles sans bandeau. Un fondu léger en haut (interface des Stories) et un fondu en bas, sous le bouton, qui assombrit un peu le bas du sujet pour que le texte s'y lise. L'exercice tombe entre le titre et le bouton. Le sujet détouré n'apparaît que sous le titre : ce qui monte derrière les lettres (le haut du SkiErg, une main, un câble) reste sous le fondu, les lettres se lisent toujours sur un fond sombre.
+Vue d'ensemble : `planche-campagne-2027.jpg`. Fichiers à charger : `story/`. Nom des fichiers : `M<message>__<photo>`. Un fondu noir part de la gauche, sous les textes, et passe **derrière** l'athlète et sa machine : le sujet est détouré et posé par-dessus, il reste lumineux pendant que le décor s'assombrit. Les textes restent lisibles sans bandeau. Le X de Xmile sert de puce, comme sur le site, et revient en grand filigrane discret derrière le titre (blanc à 9 % en sombre, orange à 8 % en clair). Un fondu léger en haut (interface des Stories) et un fondu en bas, sous le bouton, qui assombrit un peu le bas du sujet pour que le texte s'y lise. L'exercice tombe entre le titre et le bouton. Le sujet détouré n'apparaît que sous le titre : ce qui monte derrière les lettres (le haut du SkiErg, une main, un câble) reste sous le fondu, les lettres se lisent toujours sur un fond sombre.
 
 ## Version claire
 
-Les mêmes 15 stories dans les couleurs claires du site : `story-clair/`, vue d'ensemble `planche-campagne-2027-clair.jpg`. Mêmes textes et mêmes photos, mise en page propre à cette version. Un fondu crème posé sur une photo sombre la voile (elle devient grise et laiteuse) : ici, les textes sont sur du crème plein (#FBF8F2), en vert très foncé (#11261F) avec l'orange en accent, et la photo occupe le bas de la story, intacte, sans aucun voile. Son bord haut se fond dans le crème et le sujet détouré déborde par-dessus, comme dans la version sombre. Bouton orange à texte blanc posé sur la photo. Sur la photo A, le spectateur flou au premier plan à gauche est passé dans l'ombre.
+Les mêmes 15 stories dans les couleurs claires du site : `story-clair/`, vue d'ensemble `planche-campagne-2027-clair.jpg`. Mêmes textes et mêmes photos, mise en page propre à cette version. Un fondu crème posé sur une photo sombre la voile (elle devient grise et laiteuse) : ici, les textes sont sur du crème plein (#FBF8F2), en vert très foncé (#11261F) avec l'orange en accent, et la photo occupe le bas de la story, intacte, sans aucun voile. Son bord haut se fond en douceur dans le crème, avec de l'air sous les textes, et le sujet détouré déborde par-dessus, comme dans la version sombre. Bouton orange à texte blanc posé sur la photo. Sur la photo A, le spectateur flou au premier plan à gauche est passé dans l'ombre.
 
 À tester contre la version sombre : un ensemble de publicités par version, même message et mêmes photos, pour voir laquelle arrête le mieux le pouce.
 
@@ -34,7 +34,7 @@ Pas de commune sur les visuels ni dans les textes : la page d'arrivée la donne,
 
 ## Les 5 photos
 
-- **A · La course** (sled pull sur une vraie course Hyrox) : montre à quoi ressemble le jour J. La plus forte pour M1 et M2. Photo un peu zoomée pour couvrir toute la largeur : même fondu en C que les autres photos, l'athlète en entier avec la corde et le traîneau.
+- **A · La course** (sled pull sur une vraie course Hyrox) : montre à quoi ressemble le jour J. La plus forte pour M1 et M2. Photo zoomée pour que la pub floutée du fond sorte du cadre, même fondu en C que les autres photos. Agrandie ×2 au préalable (EDSR) pour rester nette malgré le zoom.
 - **B · Le traîneau** (sled push à la box) : la station Hyrox la plus reconnaissable.
 - **C · Le SkiErg** (le coach au SkiErg, logo Xmile au mur) : la première station d'un Hyrox, et la salle bien visible. Un voile sombre doux suit le titre, car la colonne du SkiErg passe derrière les lettres.
 - **D · Le coach** (wall ball, coach derrière) : la preuve visuelle qu'on est encadré.

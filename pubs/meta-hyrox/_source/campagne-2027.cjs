@@ -15,6 +15,14 @@ const FONT = (f) => 'file://' + path.join(ROOT, 'src/assets/fonts', f);
 const PHOTO_PATH = (f) => (f.includes('/') ? path.join(ROOT, f) : path.join(__dirname, 'photos', f));
 const PHOTO = (f) => 'file://' + PHOTO_PATH(f);
 const LOGO_W = 'file://' + path.join(__dirname, 'logo-white.png');
+// le X de Xmile, comme sur le site : en puce (xm-x.png) et en filigrane (xm-mark-lg.png)
+// en data URI : Chromium refuse un masque CSS chargé en file://
+const DATA = (f) => 'data:image/png;base64,' + fs.readFileSync(path.join(__dirname, f)).toString('base64');
+const XM_X = DATA('xm-x.png');
+const XM_MARK = DATA('xm-mark-lg.png');
+const X = (size, color) => `width:${size};height:${size};background:${color};-webkit-mask:url("${XM_X}") center/contain no-repeat;mask:url("${XM_X}") center/contain no-repeat;flex:none`;
+// filigrane : [centre x, centre y, taille, couleur, opacité], incliné comme sur le site
+const MARK = ([x, y, t, color, a]) => `position:absolute;left:${x - t / 2}px;top:${y - t / 2}px;width:${t}px;height:${t}px;background:${color};opacity:${a};transform:rotate(-8deg);-webkit-mask:url("${XM_MARK}") center/contain no-repeat;mask:url("${XM_MARK}") center/contain no-repeat`;
 const C = { orange: '#F97316', orangeFonce: '#E0610A', green: '#11261F', texte: '#2A3B35', creme: '#FBF8F2' };
 const NB = ' '; // espace insécable avant ? et :
 
@@ -47,11 +55,11 @@ const EYEBROW = 'Cours Hyrox · Débutant, avancé, expert';
 // cl : cadrage de la version claire (mêmes clés x, y, w). Le sujet commence juste sous les textes.
 //      vig : [x, y, rx, ry, opacité] ombre posée sous le sujet, pour éteindre un premier plan gênant.
 const PHOTOS = [
-  { id: 'A-sled-pull-course', file: 'sled-pull-course.jpg', mask: 'sled-pull-course.png', ratio: 2000 / 1125, x: 0, y: 110, w: 1250, cl: { x: 0, y: 270, w: 1250, vig: [0, 1660, 470, 820, 0.8] } },
-  { id: 'B-sled-push', file: 'sled-push.jpg', mask: 'sled-push.png', x: 0.5, y: 110, w: 1080, cl: { x: 0.5, y: 280, w: 1100 } },
-  { id: 'C-skierg', file: 'src/assets/img/crossfit-cours.jpg', mask: 'crossfit-cours.png', x: 0, y: 260, w: 1250, scrim: 0.55, cl: { x: 0, y: 570, w: 1150 } },
-  { id: 'D-wallball-coach', file: 'wallball-coach.jpg', mask: 'wallball-coach.png', x: 1, y: 230, w: 1280, cl: { x: 1, y: 460, w: 1280 } },
-  { id: 'E-airbike', file: 'airbike-sourire.jpg', mask: 'airbike-sourire.png', x: 0.7, y: -40, w: 1280, cl: { x: 0.7, y: 440, w: 1280 } },
+  { id: 'A-sled-pull-course', file: 'sled-pull-course.jpg', mask: 'sled-pull-course.png', ratio: 2000 / 1125, x: 0, y: -10, w: 1420, cl: { x: 0, y: 330, w: 1420, vig: [0, 1780, 560, 900, 0.8] } },
+  { id: 'B-sled-push', file: 'sled-push.jpg', mask: 'sled-push.png', x: 0.5, y: 110, w: 1080, cl: { x: 0.5, y: 360, w: 1100 } },
+  { id: 'C-skierg', file: 'src/assets/img/crossfit-cours.jpg', mask: 'crossfit-cours.png', x: 0, y: 260, w: 1250, scrim: 0.55, cl: { x: 0, y: 650, w: 1150 } },
+  { id: 'D-wallball-coach', file: 'wallball-coach.jpg', mask: 'wallball-coach.png', x: 1, y: 230, w: 1280, cl: { x: 1, y: 540, w: 1280 } },
+  { id: 'E-airbike', file: 'airbike-sourire.jpg', mask: 'airbike-sourire.png', x: 0.7, y: -40, w: 1280, cl: { x: 0.7, y: 520, w: 1280 } },
 ];
 
 const STRIP = ['Parking gratuit sur place', 'Hyrox Training Club officiel'];
@@ -97,7 +105,8 @@ body{--hb:700px;background:#000;font-family:Barlow,sans-serif;-webkit-font-smoot
 .bot{position:absolute;inset:auto 0 0 0;height:780px;background:linear-gradient(0deg,rgba(0,0,0,.88) 0,rgba(0,0,0,.66) 380px,rgba(0,0,0,.42) 620px,rgba(0,0,0,0) 780px)}
 .head{position:absolute;left:72px;right:72px;top:290px}
 .eyebrow{text-shadow:0 1px 10px rgba(0,0,0,.7);font:600 30px/1 BarlowC;text-transform:uppercase;letter-spacing:.14em;color:${C.orange};display:flex;align-items:center;gap:.55em;margin-bottom:22px}
-.eyebrow::before{content:"";width:.5em;height:.5em;border-radius:50%;background:${C.orange};flex:none}
+.eyebrow::before{content:"";${X('1.05em', C.orange)}}
+.mark{${MARK([880, 520, 1000, '#fff', 0.09])}}
 .h{text-shadow:0 2px 24px rgba(0,0,0,.5),0 0 3px rgba(0,0,0,.3);font-family:Bebas;text-transform:uppercase;line-height:.9;font-size:${m.size || 134}px;letter-spacing:.005em}
 .ln{display:block}
 .acc{color:${C.orange}}
@@ -108,10 +117,10 @@ body{--hb:700px;background:#000;font-family:Barlow,sans-serif;-webkit-font-smoot
 .logo{width:124px;filter:drop-shadow(0 1px 10px rgba(0,0,0,.6))}
 .strip{text-shadow:0 1px 10px rgba(0,0,0,.8);display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:26px;font-size:28px;font-weight:600;color:rgba(255,255,255,.86)}
 .strip span{display:flex;align-items:center;gap:10px}
-.strip span::before{content:"";width:9px;height:9px;border-radius:50%;background:${C.orange}}
+.strip span::before{content:"";${X('26px', C.orange)}}
 </style></head><body>
 <img class="ph" src="${PHOTO(p.file)}" alt="">
-<div class="side"></div><div class="top"></div><div class="scrim"></div>
+<div class="side"></div><div class="top"></div><div class="scrim"></div><div class="mark"></div>
 ${cut ? `<div class="cutwrap"><img class="cut" src="file://${cut}" alt=""></div>` : ''}
 <div class="bot"></div>
 <div class="head"><div class="eyebrow">${EYEBROW}</div><div class="h">${lines(m.h).map((l) => `<span class="ln${l.acc ? ' acc' : ''}">${l.t}</span>`).join('')}</div></div>
@@ -130,7 +139,11 @@ function htmlClair(m, p, cut) {
   const c = p.cl;
   const h = Math.round(c.w * (p.ratio || 1.5));
   const ox = Math.round((c.w - 1080) * c.x);
-  const fade = (a, b) => `-webkit-mask-image:linear-gradient(180deg,transparent calc(var(--tb) + ${a}px),#000 calc(var(--tb) + ${b}px));mask-image:linear-gradient(180deg,transparent calc(var(--tb) + ${a}px),#000 calc(var(--tb) + ${b}px))`;
+  // fondu progressif (paliers adoucis) entre le crème et la photo, à partir de a px sous les textes
+  const fade = (a, b) => {
+    const g = `linear-gradient(180deg,transparent calc(var(--tb) + ${a}px),rgba(0,0,0,.18) calc(var(--tb) + ${a + (b - a) * 0.3}px),rgba(0,0,0,.55) calc(var(--tb) + ${a + (b - a) * 0.6}px),#000 calc(var(--tb) + ${b}px))`;
+    return `-webkit-mask-image:${g};mask-image:${g}`;
+  };
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:Bebas;src:url(${FONT('bebas-neue-latin-400-normal.woff2')})}
 @font-face{font-family:Barlow;font-weight:500;src:url(${FONT('barlow-latin-500-normal.woff2')})}
@@ -141,25 +154,27 @@ function htmlClair(m, p, cut) {
 html,body{width:1080px;height:1920px;overflow:hidden}
 body{--tb:880px;background:${C.creme};font-family:Barlow,sans-serif;-webkit-font-smoothing:antialiased;position:relative;color:${C.green}}
 .phwrap,.cutwrap{position:absolute;inset:0}
-.phwrap{${fade(10, 190)}}
-.cutwrap{${fade(-24, 36)}}
+.phwrap{${fade(70, 380)}}
+.cutwrap{${fade(50, 120)}}
 .ph,.cut{position:absolute;left:${-ox}px;top:${c.y}px;height:${h}px;width:${c.w}px;object-fit:cover;filter:contrast(1.04) saturate(.98)}
-.vig{position:absolute;inset:0;background:${c.vig ? `radial-gradient(ellipse ${c.vig[2]}px ${c.vig[3]}px at ${c.vig[0]}px ${c.vig[1]}px,rgba(0,0,0,${c.vig[4]}) 0,rgba(0,0,0,${c.vig[4] * 0.6}) 55%,rgba(0,0,0,0) 100%)` : 'none'};${fade(10, 190)}}
+.vig{position:absolute;inset:0;background:${c.vig ? `radial-gradient(ellipse ${c.vig[2]}px ${c.vig[3]}px at ${c.vig[0]}px ${c.vig[1]}px,rgba(0,0,0,${c.vig[4]}) 0,rgba(0,0,0,${c.vig[4] * 0.6}) 55%,rgba(0,0,0,0) 100%)` : 'none'};${fade(70, 380)}}
 .bot{position:absolute;inset:auto 0 0 0;height:560px;background:linear-gradient(0deg,rgba(0,0,0,.34) 0,rgba(0,0,0,.18) 300px,rgba(0,0,0,0) 560px)}
 .head{position:absolute;left:72px;right:72px;top:290px}
 .eyebrow{font:600 30px/1 BarlowC;text-transform:uppercase;letter-spacing:.14em;color:${C.orangeFonce};display:flex;align-items:center;gap:.55em;margin-bottom:22px}
-.eyebrow::before{content:"";width:.5em;height:.5em;border-radius:50%;background:${C.orange};flex:none}
+.eyebrow::before{content:"";${X('1.05em', C.orange)}}
+.mark{${MARK([880, 520, 1000, C.orange, 0.08])}}
 .h{font-family:Bebas;text-transform:uppercase;line-height:.9;font-size:${m.size || 134}px;letter-spacing:.005em}
 .ln{display:block}
 .acc{color:${C.orange}}
 .sub{margin-top:26px;font-size:36px;line-height:1.3;font-weight:500;color:${C.texte};max-width:820px;text-wrap:balance}
-.strip{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:18px;font-size:28px;font-weight:600;color:${C.texte}}
+.strip{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:36px;font-size:28px;font-weight:600;color:${C.texte}}
 .strip span{display:flex;align-items:center;gap:10px}
-.strip span::before{content:"";width:9px;height:9px;border-radius:50%;background:${C.orange}}
+.strip span::before{content:"";${X('26px', C.orange)}}
 .foot{position:absolute;left:72px;right:72px;bottom:380px;display:flex;align-items:center;justify-content:space-between}
 .cta{display:inline-flex;align-items:center;gap:.4em;background:${C.orange};color:#fff;font:700 34px/1 BarlowC;text-transform:uppercase;letter-spacing:.04em;border-radius:999px;padding:24px 34px;white-space:nowrap;box-shadow:0 10px 30px rgba(17,38,31,.3)}
 .logo{width:124px;filter:drop-shadow(0 1px 10px rgba(0,0,0,.6))}
 </style></head><body>
+<div class="mark"></div>
 <div class="phwrap"><img class="ph" src="${PHOTO(p.file)}" alt=""></div>
 <div class="vig"></div><div class="bot"></div>
 ${cut ? `<div class="cutwrap"><img class="cut" src="file://${cut}" alt=""></div>` : ''}
