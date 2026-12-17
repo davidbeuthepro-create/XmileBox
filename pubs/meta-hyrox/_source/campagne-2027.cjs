@@ -1,6 +1,7 @@
 // Campagne Hyrox début 2027 : 3 messages x 5 photos = 15 stories 1080x1920.
 // Lancer depuis la racine du dépôt : node pubs/meta-hyrox/_source/campagne-2027.cjs
 // Version claire (couleurs du site) : node pubs/meta-hyrox/_source/campagne-2027.cjs clair
+// Aperçu d'un seul message : ONLY=M1 node pubs/meta-hyrox/_source/campagne-2027.cjs
 const { chromium } = require('playwright');
 const path = require('path');
 const fs = require('fs');
@@ -14,15 +15,14 @@ const FONT = (f) => 'file://' + path.join(ROOT, 'src/assets/fonts', f);
 // photo : chemin depuis la racine du dépôt s'il contient un /, sinon fichier de _source/photos
 const PHOTO_PATH = (f) => (f.includes('/') ? path.join(ROOT, f) : path.join(__dirname, 'photos', f));
 const PHOTO = (f) => 'file://' + PHOTO_PATH(f);
+// logo en haut à gauche : blanc en sombre, orange en clair (comme l'en-tête du site)
 const LOGO_W = 'file://' + path.join(__dirname, 'logo-white.png');
-// le X de Xmile, comme sur le site : en puce (xm-x.png) et en filigrane (xm-mark-lg.png)
+const LOGO_O = 'file://' + path.join(__dirname, 'logo-orange.png');
+// le X de Xmile en puce, comme sur le site (xm-x.png)
 // en data URI : Chromium refuse un masque CSS chargé en file://
 const DATA = (f) => 'data:image/png;base64,' + fs.readFileSync(path.join(__dirname, f)).toString('base64');
 const XM_X = DATA('xm-x.png');
-const XM_MARK = DATA('xm-mark-lg.png');
 const X = (size, color) => `width:${size};height:${size};background:${color};-webkit-mask:url("${XM_X}") center/contain no-repeat;mask:url("${XM_X}") center/contain no-repeat;flex:none`;
-// filigrane : [centre x, centre y, taille, couleur, opacité], incliné comme sur le site
-const MARK = ([x, y, t, color, a]) => `position:absolute;left:${x - t / 2}px;top:${y - t / 2}px;width:${t}px;height:${t}px;background:${color};opacity:${a};transform:rotate(-8deg);-webkit-mask:url("${XM_MARK}") center/contain no-repeat;mask:url("${XM_MARK}") center/contain no-repeat`;
 const C = { orange: '#F97316', orangeFonce: '#E0610A', green: '#11261F', texte: '#2A3B35', creme: '#FBF8F2' };
 const NB = ' '; // espace insécable avant ? et :
 
@@ -49,17 +49,17 @@ const EYEBROW = 'Cours Hyrox · Débutant, avancé, expert';
 
 // x : cadrage horizontal (0 = bord gauche, 1 = bord droit) ; y : décalage vertical en px
 // (négatif = photo remontée) ; w : largeur de la photo en px, la hauteur suit son format.
-// But : l'exercice tombe entre le titre et le bouton.
+// But : le sujet commence sous le bouton (placé sous le titre), jamais derrière lui.
 // mask : détourage du sujet et de sa machine (_source/masks/), posé au-dessus du fondu latéral.
 // scrim : voile sombre doux qui suit le titre, pour une machine qui passe derrière les lettres.
 // cl : cadrage de la version claire (mêmes clés x, y, w). Le sujet commence juste sous les textes.
 //      vig : [x, y, rx, ry, opacité] ombre posée sous le sujet, pour éteindre un premier plan gênant.
 const PHOTOS = [
-  { id: 'A-sled-pull-course', file: 'sled-pull-course-x2.jpg', mask: 'sled-pull-course-x2.png', ratio: 2000 / 1125, x: 0, y: -10, w: 1420, cl: { x: 0, y: 330, w: 1420, vig: [0, 1780, 560, 900, 0.8] } },
-  { id: 'B-sled-push', file: 'sled-push.jpg', mask: 'sled-push.png', x: 0.5, y: 110, w: 1080, cl: { x: 0.5, y: 360, w: 1100 } },
-  { id: 'C-skierg', file: 'src/assets/img/crossfit-cours.jpg', mask: 'crossfit-cours.png', x: 0, y: 260, w: 1250, scrim: 0.55, cl: { x: 0, y: 650, w: 1150 } },
-  { id: 'D-wallball-coach', file: 'wallball-coach.jpg', mask: 'wallball-coach.png', x: 1, y: 230, w: 1280, cl: { x: 1, y: 540, w: 1280 } },
-  { id: 'E-airbike', file: 'airbike-sourire.jpg', mask: 'airbike-sourire.png', x: 0.7, y: -40, w: 1280, cl: { x: 0.7, y: 520, w: 1280 } },
+  { id: 'A-sled-pull-course', file: 'sled-pull-course-x2.jpg', mask: 'sled-pull-course-x2.png', ratio: 2000 / 1125, x: 0, y: 185, w: 1420, cl: { x: 0, y: 520, w: 1420, vig: [0, 1970, 560, 900, 0.8] } },
+  { id: 'B-sled-push', file: 'sled-push.jpg', mask: 'sled-push.png', x: 0.5, y: 305, w: 1080, cl: { x: 0.5, y: 550, w: 1100 } },
+  { id: 'C-skierg', file: 'src/assets/img/crossfit-cours.jpg', mask: 'crossfit-cours.png', x: 0, y: 575, w: 1250, scrim: 0.55, cl: { x: 0, y: 840, w: 1150 } },
+  { id: 'D-wallball-coach', file: 'wallball-coach.jpg', mask: 'wallball-coach.png', x: 1, y: 465, w: 1280, cl: { x: 1, y: 730, w: 1280 } },
+  { id: 'E-airbike', file: 'airbike-sourire.jpg', mask: 'airbike-sourire.png', x: 0.7, y: 195, w: 1280, cl: { x: 0.7, y: 710, w: 1280 } },
 ];
 
 const STRIP = ['Parking gratuit sur place', 'Hyrox Training Club officiel'];
@@ -97,8 +97,8 @@ function html(m, p, cut) {
 html,body{width:1080px;height:1920px;overflow:hidden}
 body{--hb:700px;background:#000;font-family:Barlow,sans-serif;-webkit-font-smoothing:antialiased;position:relative;color:#fff}
 .ph,.cut{position:absolute;left:${-ox}px;top:${p.y}px;height:${h}px;width:${w}px;object-fit:cover;filter:contrast(1.04) saturate(.96);-webkit-mask-image:${mask};mask-image:${mask};-webkit-mask-composite:source-in;mask-composite:intersect}
-/* le sujet n'apparaît qu'en dessous du titre : au-dessus, le fondu passe aussi sur lui */
-.cutwrap{position:absolute;inset:0;-webkit-mask-image:linear-gradient(180deg,transparent calc(var(--hb) - 10px),#000 calc(var(--hb) + 70px));mask-image:linear-gradient(180deg,transparent calc(var(--hb) - 10px),#000 calc(var(--hb) + 70px))}
+/* le sujet n'apparaît qu'un peu sous le bouton : au-dessus, le fondu passe aussi sur lui */
+.cutwrap{position:absolute;inset:0;-webkit-mask-image:linear-gradient(180deg,transparent calc(var(--hb) + 20px),#000 calc(var(--hb) + 100px));mask-image:linear-gradient(180deg,transparent calc(var(--hb) + 20px),#000 calc(var(--hb) + 100px))}
 .side{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.86) 0,rgba(0,0,0,.74) 34%,rgba(0,0,0,.46) 58%,rgba(0,0,0,.14) 80%,rgba(0,0,0,0) 100%)}
 .scrim{position:absolute;inset:0;background:${p.scrim ? `radial-gradient(ellipse 820px calc((var(--hb) - 250px) * .95) at 400px calc((290px + var(--hb)) / 2),rgba(0,0,0,${p.scrim}) 0,rgba(0,0,0,${p.scrim * 0.75}) 50%,rgba(0,0,0,0) 100%)` : 'none'}}
 .top{position:absolute;inset:0 0 auto 0;height:520px;background:linear-gradient(180deg,rgba(0,0,0,.65) 0,rgba(0,0,0,.28) 260px,rgba(0,0,0,0) 520px)}
@@ -106,27 +106,32 @@ body{--hb:700px;background:#000;font-family:Barlow,sans-serif;-webkit-font-smoot
 .head{position:absolute;left:72px;right:72px;top:290px}
 .eyebrow{text-shadow:0 1px 10px rgba(0,0,0,.7);font:600 30px/1 BarlowC;text-transform:uppercase;letter-spacing:.14em;color:${C.orange};display:flex;align-items:center;gap:.55em;margin-bottom:22px}
 .eyebrow::before{content:"";${X('1.05em', C.orange)}}
-.mark{${MARK([880, 520, 1000, '#fff', 0.09])}}
 .h{text-shadow:0 2px 24px rgba(0,0,0,.5),0 0 3px rgba(0,0,0,.3);font-family:Bebas;text-transform:uppercase;line-height:.9;font-size:${m.size || 134}px;letter-spacing:.005em}
 .ln{display:block}
 .acc{color:${C.orange}}
+.brand{display:flex;align-items:center;gap:26px;margin-bottom:30px}
+.brand .eyebrow{margin:0;padding-left:26px;border-left:2px solid rgba(255,255,255,.35)}
+.brand .eyebrow::before{display:none}
+.go{margin-top:38px}
 .foot{position:absolute;left:72px;right:72px;bottom:380px;display:flex;flex-direction:column;align-items:flex-start}
 .sub{text-shadow:0 1px 12px rgba(0,0,0,.8),0 0 2px rgba(0,0,0,.5);font-size:36px;line-height:1.3;font-weight:500;color:rgba(255,255,255,.94);max-width:760px;text-wrap:balance}
-.row{display:flex;align-items:center;justify-content:space-between;align-self:stretch;margin-top:30px}
-.cta{display:inline-flex;align-items:center;gap:.4em;background:${C.orange};color:${C.green};font:700 34px/1 BarlowC;text-transform:uppercase;letter-spacing:.04em;border-radius:999px;padding:24px 34px;white-space:nowrap}
-.logo{width:124px;filter:drop-shadow(0 1px 10px rgba(0,0,0,.6))}
+.cta{display:inline-flex;align-items:center;gap:.4em;background:${C.orange};color:${C.green};font:700 34px/1 BarlowC;text-transform:uppercase;letter-spacing:.04em;border-radius:999px;padding:24px 34px;white-space:nowrap;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+.logo{width:128px;flex:none;filter:drop-shadow(0 1px 10px rgba(0,0,0,.6))}
 .strip{text-shadow:0 1px 10px rgba(0,0,0,.8);display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:26px;font-size:28px;font-weight:600;color:rgba(255,255,255,.86)}
 .strip span{display:flex;align-items:center;gap:10px}
 .strip span::before{content:"";${X('26px', C.orange)}}
 </style></head><body>
 <img class="ph" src="${PHOTO(p.file)}" alt="">
-<div class="side"></div><div class="top"></div><div class="scrim"></div><div class="mark"></div>
+<div class="side"></div><div class="top"></div><div class="scrim"></div>
 ${cut ? `<div class="cutwrap"><img class="cut" src="file://${cut}" alt=""></div>` : ''}
 <div class="bot"></div>
-<div class="head"><div class="eyebrow">${EYEBROW}</div><div class="h">${lines(m.h).map((l) => `<span class="ln${l.acc ? ' acc' : ''}">${l.t}</span>`).join('')}</div></div>
+<div class="head">
+  <div class="brand"><img class="logo" src="${LOGO_W}" alt="Xmile CrossFit"><div class="eyebrow">${EYEBROW}</div></div>
+  <div class="h">${lines(m.h).map((l) => `<span class="ln${l.acc ? ' acc' : ''}">${l.t}</span>`).join('')}</div>
+  <div class="go"><span class="cta">${CTA}${chevron}</span></div>
+</div>
 <div class="foot">
   <p class="sub">${m.sub}</p>
-  <div class="row"><span class="cta">${CTA}${chevron}</span><img class="logo" src="${LOGO_W}" alt="Xmile CrossFit"></div>
   <div class="strip">${STRIP.map((s) => `<span>${s}</span>`).join('')}</div>
 </div>
 </body></html>`;
@@ -162,7 +167,6 @@ body{--tb:880px;background:${C.creme};font-family:Barlow,sans-serif;-webkit-font
 .head{position:absolute;left:72px;right:72px;top:290px}
 .eyebrow{font:600 30px/1 BarlowC;text-transform:uppercase;letter-spacing:.14em;color:${C.orangeFonce};display:flex;align-items:center;gap:.55em;margin-bottom:22px}
 .eyebrow::before{content:"";${X('1.05em', C.orange)}}
-.mark{${MARK([880, 520, 1000, C.orange, 0.08])}}
 .h{font-family:Bebas;text-transform:uppercase;line-height:.9;font-size:${m.size || 134}px;letter-spacing:.005em}
 .ln{display:block}
 .acc{color:${C.orange}}
@@ -170,19 +174,23 @@ body{--tb:880px;background:${C.creme};font-family:Barlow,sans-serif;-webkit-font
 .strip{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:36px;font-size:28px;font-weight:600;color:${C.texte}}
 .strip span{display:flex;align-items:center;gap:10px}
 .strip span::before{content:"";${X('26px', C.orange)}}
-.foot{position:absolute;left:72px;right:72px;bottom:380px;display:flex;align-items:center;justify-content:space-between}
-.cta{display:inline-flex;align-items:center;gap:.4em;background:${C.orange};color:#fff;font:700 34px/1 BarlowC;text-transform:uppercase;letter-spacing:.04em;border-radius:999px;padding:24px 34px;white-space:nowrap;box-shadow:0 10px 30px rgba(17,38,31,.3)}
-.logo{width:124px;filter:drop-shadow(0 1px 10px rgba(0,0,0,.6))}
+.brand{display:flex;align-items:center;gap:26px;margin-bottom:30px}
+.brand .eyebrow{margin:0;padding-left:26px;border-left:2px solid rgba(42,59,53,.22)}
+.brand .eyebrow::before{display:none}
+.logo{width:128px;flex:none}
+.go{margin-top:36px}
+.cta{display:inline-flex;align-items:center;gap:.4em;background:${C.orange};color:#fff;font:700 34px/1 BarlowC;text-transform:uppercase;letter-spacing:.04em;border-radius:999px;padding:24px 34px;white-space:nowrap;box-shadow:0 10px 30px rgba(249,115,22,.28)}
 </style></head><body>
-<div class="mark"></div>
 <div class="phwrap"><img class="ph" src="${PHOTO(p.file)}" alt=""></div>
 <div class="vig"></div><div class="bot"></div>
 ${cut ? `<div class="cutwrap"><img class="cut" src="file://${cut}" alt=""></div>` : ''}
-<div class="head"><div class="eyebrow">${EYEBROW}</div><div class="h">${lines(m.h).map((l) => `<span class="ln${l.acc ? ' acc' : ''}">${l.t}</span>`).join('')}</div>
+<div class="head">
+  <div class="brand"><img class="logo" src="${LOGO_O}" alt="Xmile CrossFit"><div class="eyebrow">${EYEBROW}</div></div>
+  <div class="h">${lines(m.h).map((l) => `<span class="ln${l.acc ? ' acc' : ''}">${l.t}</span>`).join('')}</div>
   <p class="sub">${m.sub}</p>
+  <div class="go"><span class="cta">${CTA}${chevron.replace(C.green, '#fff')}</span></div>
   <div class="strip">${STRIP.map((s) => `<span>${s}</span>`).join('')}</div>
 </div>
-<div class="foot"><span class="cta">${CTA}${chevron.replace(C.green, '#fff')}</span><img class="logo" src="${LOGO_W}" alt="Xmile CrossFit"></div>
 </body></html>`;
 }
 
@@ -200,7 +208,8 @@ ${cut ? `<div class="cutwrap"><img class="cut" src="file://${cut}" alt=""></div>
     execFileSync('convert', [PHOTO_PATH(p.file), ...mask, '-alpha', 'off', '-compose', 'CopyOpacity', '-composite', cuts[p.id]]);
   }
   const browser = await chromium.launch();
-  for (const m of MESSAGES) {
+  // ONLY=M1 (variable d'environnement) : aperçu d'un seul message
+  for (const m of MESSAGES.filter((x) => !process.env.ONLY || x.id.startsWith(process.env.ONLY))) {
     for (const p of PHOTOS) {
       const name = `${m.id}__${p.id}`;
       const file = path.join(TMP, name + '.html');
@@ -208,17 +217,18 @@ ${cut ? `<div class="cutwrap"><img class="cut" src="file://${cut}" alt=""></div>
       const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
       await page.goto('file://' + file);
       await page.evaluate(() => document.fonts.ready);
-      // bas du titre mesuré dans la page : le sujet détouré commence juste en dessous
-      await page.evaluate(() => document.body.style.setProperty('--hb', Math.round(document.querySelector('.h').getBoundingClientRect().bottom) + 'px'));
+      // bas du bloc du haut (titre et bouton) mesuré dans la page : le sujet détouré commence juste en dessous
+      await page.evaluate(() => document.body.style.setProperty('--hb', Math.round(document.querySelector('.head').getBoundingClientRect().bottom) + 'px'));
       // version claire : bas des textes du haut, la photo commence juste en dessous
       await page.evaluate(() => document.body.style.setProperty('--tb', Math.round(document.querySelector('.head').getBoundingClientRect().bottom) + 'px'));
       await page.waitForTimeout(150);
       const png = path.join(TMP, name + '.png');
       await page.screenshot({ path: png });
+      const dims = await page.evaluate(() => ['--hb', '--tb'].map((v) => v + ' ' + document.body.style.getPropertyValue(v)).join(', '));
       await page.close();
       const jpg = path.join(OUT, `${name}-1080x1920.jpg`);
       execFileSync('convert', [png, '-quality', '92', '-sampling-factor', '4:4:4', jpg]);
-      console.log(path.relative(ROOT, jpg));
+      console.log(path.relative(ROOT, jpg), dims);
     }
   }
   await browser.close();
