@@ -49,17 +49,20 @@ const EYEBROW = 'Cours Hyrox · Débutant, avancé, expert';
 
 // x : cadrage horizontal (0 = bord gauche, 1 = bord droit) ; y : décalage vertical en px
 // (négatif = photo remontée) ; w : largeur de la photo en px, la hauteur suit son format.
-// But : le sujet commence sous le bouton (placé sous le titre), jamais derrière lui.
+// But : l'exercice tombe entre le titre et les textes du bas ; ni visage ni machine sous le bouton.
 // mask : détourage du sujet et de sa machine (_source/masks/), posé au-dessus du fondu latéral.
 // scrim : voile sombre doux qui suit le titre, pour une machine qui passe derrière les lettres.
-// cl : cadrage de la version claire (mêmes clés x, y, w). Le sujet commence juste sous les textes.
+// cta : 'droite' quand une machine traverse la bande du bouton à gauche (le bouton passe à droite).
+// cl : cadrage de la version claire (mêmes clés x, y, w, cta). Le sujet commence juste sous les textes.
 //      vig : [x, y, rx, ry, opacité] ombre posée sous le sujet, pour éteindre un premier plan gênant.
+//      cut : [début, fin] du fondu du sujet détouré sous les textes (défaut [10, 40]) ; plus long quand
+//      une machine monte haut (C), pour qu'elle se fonde dans le crème au lieu d'être coupée net.
 const PHOTOS = [
-  { id: 'A-sled-pull-course', file: 'sled-pull-course-x2.jpg', mask: 'sled-pull-course-x2.png', ratio: 2000 / 1125, x: 0, y: 185, w: 1420, cl: { x: 0, y: 520, w: 1420, vig: [0, 1970, 560, 900, 0.8] } },
-  { id: 'B-sled-push', file: 'sled-push.jpg', mask: 'sled-push.png', x: 0.5, y: 305, w: 1080, cl: { x: 0.5, y: 550, w: 1100 } },
-  { id: 'C-skierg', file: 'src/assets/img/crossfit-cours.jpg', mask: 'crossfit-cours.png', x: 0, y: 575, w: 1250, scrim: 0.55, cl: { x: 0, y: 840, w: 1150 } },
-  { id: 'D-wallball-coach', file: 'wallball-coach.jpg', mask: 'wallball-coach.png', x: 1, y: 465, w: 1280, cl: { x: 1, y: 730, w: 1280 } },
-  { id: 'E-airbike', file: 'airbike-sourire.jpg', mask: 'airbike-sourire.png', x: 0.7, y: 195, w: 1280, cl: { x: 0.7, y: 710, w: 1280 } },
+  { id: 'A-sled-pull-course', file: 'sled-pull-course-x2.jpg', mask: 'sled-pull-course-x2.png', ratio: 2000 / 1125, x: 0, y: 85, w: 1420, cl: { x: 0, y: 425, w: 1420, vig: [0, 1875, 560, 900, 0.8] } },
+  { id: 'B-sled-push', file: 'sled-push.jpg', mask: 'sled-push.png', x: 0.5, y: 205, w: 1080, cta: 'droite', cl: { x: 0.5, y: 455, w: 1100, cta: 'droite' } },
+  { id: 'C-skierg', file: 'src/assets/img/crossfit-cours.jpg', mask: 'crossfit-cours.png', x: 0, y: 355, w: 1250, scrim: 0.55, cta: 'droite', cl: { x: 1, y: 745, w: 1150, cta: 'droite', cut: [10, 220] } },
+  { id: 'D-wallball-coach', file: 'wallball-coach.jpg', mask: 'wallball-coach.png', x: 1, y: 325, w: 1280, cl: { x: 1, y: 650, w: 1080 } },
+  { id: 'E-airbike', file: 'airbike-sourire.jpg', mask: 'airbike-sourire.png', x: 0.7, y: 55, w: 1280, cl: { x: 0.7, y: 605, w: 1080 } },
 ];
 
 const STRIP = ['Parking gratuit sur place', 'Hyrox Training Club officiel'];
@@ -97,8 +100,8 @@ function html(m, p, cut) {
 html,body{width:1080px;height:1920px;overflow:hidden}
 body{--hb:700px;background:#000;font-family:Barlow,sans-serif;-webkit-font-smoothing:antialiased;position:relative;color:#fff}
 .ph,.cut{position:absolute;left:${-ox}px;top:${p.y}px;height:${h}px;width:${w}px;object-fit:cover;filter:contrast(1.04) saturate(.96);-webkit-mask-image:${mask};mask-image:${mask};-webkit-mask-composite:source-in;mask-composite:intersect}
-/* le sujet n'apparaît qu'un peu sous le bouton : au-dessus, le fondu passe aussi sur lui */
-.cutwrap{position:absolute;inset:0;-webkit-mask-image:linear-gradient(180deg,transparent calc(var(--hb) + 20px),#000 calc(var(--hb) + 100px));mask-image:linear-gradient(180deg,transparent calc(var(--hb) + 20px),#000 calc(var(--hb) + 100px))}
+/* le sujet n'apparaît qu'en dessous du titre : au-dessus, le fondu passe aussi sur lui */
+.cutwrap{position:absolute;inset:0;-webkit-mask-image:linear-gradient(180deg,transparent calc(var(--hb) - 10px),#000 calc(var(--hb) + 70px));mask-image:linear-gradient(180deg,transparent calc(var(--hb) - 10px),#000 calc(var(--hb) + 70px))}
 .side{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.86) 0,rgba(0,0,0,.74) 34%,rgba(0,0,0,.46) 58%,rgba(0,0,0,.14) 80%,rgba(0,0,0,0) 100%)}
 .scrim{position:absolute;inset:0;background:${p.scrim ? `radial-gradient(ellipse 820px calc((var(--hb) - 250px) * .95) at 400px calc((290px + var(--hb)) / 2),rgba(0,0,0,${p.scrim}) 0,rgba(0,0,0,${p.scrim * 0.75}) 50%,rgba(0,0,0,0) 100%)` : 'none'}}
 .top{position:absolute;inset:0 0 auto 0;height:520px;background:linear-gradient(180deg,rgba(0,0,0,.65) 0,rgba(0,0,0,.28) 260px,rgba(0,0,0,0) 520px)}
@@ -112,11 +115,11 @@ body{--hb:700px;background:#000;font-family:Barlow,sans-serif;-webkit-font-smoot
 .brand{display:flex;align-items:center;gap:26px;margin-bottom:30px}
 .brand .eyebrow{margin:0;padding-left:26px;border-left:2px solid rgba(255,255,255,.35)}
 .brand .eyebrow::before{display:none}
-.go{margin-top:38px}
+.go{margin-top:30px;align-self:${p.cta === 'droite' ? 'flex-end' : 'flex-start'}}
 .foot{position:absolute;left:72px;right:72px;bottom:380px;display:flex;flex-direction:column;align-items:flex-start}
 .sub{text-shadow:0 1px 12px rgba(0,0,0,.8),0 0 2px rgba(0,0,0,.5);font-size:36px;line-height:1.3;font-weight:500;color:rgba(255,255,255,.94);max-width:760px;text-wrap:balance}
-.cta{display:inline-flex;align-items:center;gap:.4em;background:${C.orange};color:${C.green};font:700 34px/1 BarlowC;text-transform:uppercase;letter-spacing:.04em;border-radius:999px;padding:24px 34px;white-space:nowrap;box-shadow:0 8px 28px rgba(0,0,0,.45)}
-.logo{width:128px;flex:none;filter:drop-shadow(0 1px 10px rgba(0,0,0,.6))}
+.cta{display:inline-flex;align-items:center;gap:.45em;color:#fff;font:700 26px/1 BarlowC;text-transform:uppercase;letter-spacing:.05em;border:2px solid rgba(255,255,255,.72);border-radius:999px;padding:16px 24px;white-space:nowrap;background:rgba(17,38,31,.32);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.logo{width:116px;flex:none;filter:drop-shadow(0 1px 10px rgba(0,0,0,.6))}
 .strip{text-shadow:0 1px 10px rgba(0,0,0,.8);display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:26px;font-size:28px;font-weight:600;color:rgba(255,255,255,.86)}
 .strip span{display:flex;align-items:center;gap:10px}
 .strip span::before{content:"";${X('26px', C.orange)}}
@@ -128,11 +131,11 @@ ${cut ? `<div class="cutwrap"><img class="cut" src="file://${cut}" alt=""></div>
 <div class="head">
   <div class="brand"><img class="logo" src="${LOGO_W}" alt="Xmile CrossFit"><div class="eyebrow">${EYEBROW}</div></div>
   <div class="h">${lines(m.h).map((l) => `<span class="ln${l.acc ? ' acc' : ''}">${l.t}</span>`).join('')}</div>
-  <div class="go"><span class="cta">${CTA}${chevron}</span></div>
 </div>
 <div class="foot">
   <p class="sub">${m.sub}</p>
   <div class="strip">${STRIP.map((s) => `<span>${s}</span>`).join('')}</div>
+  <div class="go"><span class="cta">${CTA}${chevron.replace(C.green, C.orange)}</span></div>
 </div>
 </body></html>`;
 }
@@ -144,9 +147,10 @@ function htmlClair(m, p, cut) {
   const c = p.cl;
   const h = Math.round(c.w * (p.ratio || 1.5));
   const ox = Math.round((c.w - 1080) * c.x);
-  // fondu progressif (paliers adoucis) entre le crème et la photo, à partir de a px sous les textes
+  // fondu progressif (courbe douce, sans palier visible) entre le crème et la photo, de a à b px sous les textes
   const fade = (a, b) => {
-    const g = `linear-gradient(180deg,transparent calc(var(--tb) + ${a}px),rgba(0,0,0,.18) calc(var(--tb) + ${a + (b - a) * 0.3}px),rgba(0,0,0,.55) calc(var(--tb) + ${a + (b - a) * 0.6}px),#000 calc(var(--tb) + ${b}px))`;
+    const st = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1].map((t) => `rgba(0,0,0,${(t * t * (3 - 2 * t)).toFixed(3)}) calc(var(--tb) + ${Math.round(a + (b - a) * t)}px)`);
+    const g = `linear-gradient(180deg,${st.join(',')})`;
     return `-webkit-mask-image:${g};mask-image:${g}`;
   };
   return `<!doctype html><html><head><meta charset="utf-8"><style>
@@ -159,10 +163,11 @@ function htmlClair(m, p, cut) {
 html,body{width:1080px;height:1920px;overflow:hidden}
 body{--tb:880px;background:${C.creme};font-family:Barlow,sans-serif;-webkit-font-smoothing:antialiased;position:relative;color:${C.green}}
 .phwrap,.cutwrap{position:absolute;inset:0}
-.phwrap{${fade(70, 380)}}
-.cutwrap{${fade(50, 120)}}
+.phwrap{${fade(20, 460)}}
+/* sujet détouré : opaque dès 40 px sous les textes ; les têtes sont cadrées plus bas, le fondu ne passe sur aucun crâne */
+.cutwrap{${fade(...(c.cut || [10, 40]))}}
 .ph,.cut{position:absolute;left:${-ox}px;top:${c.y}px;height:${h}px;width:${c.w}px;object-fit:cover;filter:contrast(1.04) saturate(.98)}
-.vig{position:absolute;inset:0;background:${c.vig ? `radial-gradient(ellipse ${c.vig[2]}px ${c.vig[3]}px at ${c.vig[0]}px ${c.vig[1]}px,rgba(0,0,0,${c.vig[4]}) 0,rgba(0,0,0,${c.vig[4] * 0.6}) 55%,rgba(0,0,0,0) 100%)` : 'none'};${fade(70, 380)}}
+.vig{position:absolute;inset:0;background:${c.vig ? `radial-gradient(ellipse ${c.vig[2]}px ${c.vig[3]}px at ${c.vig[0]}px ${c.vig[1]}px,rgba(0,0,0,${c.vig[4]}) 0,rgba(0,0,0,${c.vig[4] * 0.6}) 55%,rgba(0,0,0,0) 100%)` : 'none'};${fade(20, 460)}}
 .bot{position:absolute;inset:auto 0 0 0;height:560px;background:linear-gradient(0deg,rgba(0,0,0,.34) 0,rgba(0,0,0,.18) 300px,rgba(0,0,0,0) 560px)}
 .head{position:absolute;left:72px;right:72px;top:290px}
 .eyebrow{font:600 30px/1 BarlowC;text-transform:uppercase;letter-spacing:.14em;color:${C.orangeFonce};display:flex;align-items:center;gap:.55em;margin-bottom:22px}
@@ -177,9 +182,9 @@ body{--tb:880px;background:${C.creme};font-family:Barlow,sans-serif;-webkit-font
 .brand{display:flex;align-items:center;gap:26px;margin-bottom:30px}
 .brand .eyebrow{margin:0;padding-left:26px;border-left:2px solid rgba(42,59,53,.22)}
 .brand .eyebrow::before{display:none}
-.logo{width:128px;flex:none}
-.go{margin-top:36px}
-.cta{display:inline-flex;align-items:center;gap:.4em;background:${C.orange};color:#fff;font:700 34px/1 BarlowC;text-transform:uppercase;letter-spacing:.04em;border-radius:999px;padding:24px 34px;white-space:nowrap;box-shadow:0 10px 30px rgba(249,115,22,.28)}
+.logo{width:116px;flex:none}
+.foot{position:absolute;left:72px;right:72px;bottom:380px;display:flex;justify-content:${c.cta === 'droite' ? 'flex-end' : 'flex-start'}}
+.cta{display:inline-flex;align-items:center;gap:.45em;color:#fff;font:700 26px/1 BarlowC;text-transform:uppercase;letter-spacing:.05em;border:2px solid rgba(255,255,255,.72);border-radius:999px;padding:16px 24px;white-space:nowrap;background:rgba(17,38,31,.32);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 </style></head><body>
 <div class="phwrap"><img class="ph" src="${PHOTO(p.file)}" alt=""></div>
 <div class="vig"></div><div class="bot"></div>
@@ -188,9 +193,9 @@ ${cut ? `<div class="cutwrap"><img class="cut" src="file://${cut}" alt=""></div>
   <div class="brand"><img class="logo" src="${LOGO_O}" alt="Xmile CrossFit"><div class="eyebrow">${EYEBROW}</div></div>
   <div class="h">${lines(m.h).map((l) => `<span class="ln${l.acc ? ' acc' : ''}">${l.t}</span>`).join('')}</div>
   <p class="sub">${m.sub}</p>
-  <div class="go"><span class="cta">${CTA}${chevron.replace(C.green, '#fff')}</span></div>
   <div class="strip">${STRIP.map((s) => `<span>${s}</span>`).join('')}</div>
 </div>
+<div class="foot"><span class="cta">${CTA}${chevron.replace(C.green, C.orange)}</span></div>
 </body></html>`;
 }
 
@@ -217,14 +222,14 @@ ${cut ? `<div class="cutwrap"><img class="cut" src="file://${cut}" alt=""></div>
       const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
       await page.goto('file://' + file);
       await page.evaluate(() => document.fonts.ready);
-      // bas du bloc du haut (titre et bouton) mesuré dans la page : le sujet détouré commence juste en dessous
+      // bas du bloc du haut (logo, surtitre, titre) mesuré dans la page : le sujet détouré commence juste en dessous
       await page.evaluate(() => document.body.style.setProperty('--hb', Math.round(document.querySelector('.head').getBoundingClientRect().bottom) + 'px'));
       // version claire : bas des textes du haut, la photo commence juste en dessous
       await page.evaluate(() => document.body.style.setProperty('--tb', Math.round(document.querySelector('.head').getBoundingClientRect().bottom) + 'px'));
       await page.waitForTimeout(150);
       const png = path.join(TMP, name + '.png');
       await page.screenshot({ path: png });
-      const dims = await page.evaluate(() => ['--hb', '--tb'].map((v) => v + ' ' + document.body.style.getPropertyValue(v)).join(', '));
+      const dims = await page.evaluate(() => { const r = document.querySelector('.cta').getBoundingClientRect(); return `--hb ${document.body.style.getPropertyValue('--hb')}, bouton ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)}`; });
       await page.close();
       const jpg = path.join(OUT, `${name}-1080x1920.jpg`);
       execFileSync('convert', [png, '-quality', '92', '-sampling-factor', '4:4:4', jpg]);
