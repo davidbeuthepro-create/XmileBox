@@ -9,7 +9,9 @@ const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '../../..');
 const CLAIR = process.argv[2] === 'clair';
-const OUT = path.resolve(__dirname, '..', 'campagne-2027', CLAIR ? 'story-clair' : 'story');
+const OUT = process.env.OUT_DIR ? path.resolve(process.env.OUT_DIR) : path.resolve(__dirname, '..', 'campagne-2027', CLAIR ? 'story-clair' : 'story');
+// marge sous le bouton, en px depuis le bas de la story : juste au-dessus du bouton de Meta (BAS=… pour un essai)
+const BAS = Number(process.env.BAS || 250);
 const TMP = path.join(__dirname, '.html');
 const FONT = (f) => 'file://' + path.join(ROOT, 'src/assets/fonts', f);
 // photo : chemin depuis la racine du dépôt s'il contient un /, sinon fichier de _source/photos
@@ -59,9 +61,9 @@ const EYEBROW = 'Cours Hyrox · Débutant, avancé, expert';
 const PHOTOS = [
   { id: 'A-sled-pull-course', file: 'sled-pull-course-x2.jpg', mask: 'sled-pull-course-x2.png', ratio: 2000 / 1125, x: 0, y: 85, w: 1420, cl: { x: 0, y: 425, w: 1420, vig: [0, 1875, 560, 900, 0.8] } },
   { id: 'B-sled-push', file: 'sled-push.jpg', mask: 'sled-push.png', x: 1, y: 37, w: 1380, cl: { x: 1, y: 303, w: 1380 } },
-  { id: 'C-skierg', file: 'src/assets/img/crossfit-cours.jpg', mask: 'crossfit-cours.png', x: 1, y: 330, w: 1300, scrim: 0.55, cl: { x: 1, y: 671, w: 1300, cut: [10, 220] } },
+  { id: 'C-skierg', file: 'src/assets/img/crossfit-cours.jpg', mask: 'crossfit-cours.png', x: 1, y: 330, w: 1300, scrim: 0.55, cl: { x: 1, y: 571, w: 1550, cut: [10, 220] } },
   { id: 'D-wallball-coach', file: 'wallball-coach-2.jpg', mask: 'wallball-coach-2.png', x: 0, y: -127, w: 1200, scrim: 0.5, cl: { x: 0, y: 306, w: 1080, cut: [10, 80] } },
-  { id: 'E-airbike', file: 'airbike-sourire.jpg', mask: 'airbike-sourire.png', x: 0, y: 55, w: 1300, cl: { x: 0, y: 300, w: 1400 } },
+  { id: 'E-airbike', file: 'airbike-sourire.jpg', mask: 'airbike-sourire.png', x: 0, y: 55, w: 1300, cl: { x: 0, y: 340, w: 1400 } },
 ];
 
 const STRIP = ['Parking gratuit sur place', 'Hyrox Training Club officiel'];
@@ -115,11 +117,11 @@ body{--hb:700px;background:#000;font-family:Barlow,sans-serif;-webkit-font-smoot
 .brand .eyebrow{margin:0;padding-left:26px;border-left:2px solid rgba(255,255,255,.35)}
 .brand .eyebrow::before{display:none}
 .go{margin-top:30px;align-self:center}
-.foot{position:absolute;left:72px;right:72px;bottom:380px;display:flex;flex-direction:column;align-items:flex-start}
+.foot{position:absolute;left:72px;right:72px;bottom:${BAS}px;display:flex;flex-direction:column;align-items:flex-start}
 .sub{text-shadow:0 1px 12px rgba(0,0,0,.8),0 0 2px rgba(0,0,0,.5);font-size:36px;line-height:1.3;font-weight:500;color:rgba(255,255,255,.94);max-width:760px;text-wrap:balance}
 .cta{display:inline-flex;align-items:center;gap:.45em;color:#fff;font:700 26px/1 BarlowC;text-transform:uppercase;letter-spacing:.05em;border:2px solid rgba(255,255,255,.72);border-radius:999px;padding:16px 24px;white-space:nowrap;background:rgba(17,38,31,.32);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .logo{width:116px;flex:none;filter:drop-shadow(0 1px 10px rgba(0,0,0,.6))}
-.strip{text-shadow:0 1px 10px rgba(0,0,0,.8);display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:26px;font-size:28px;font-weight:600;color:rgba(255,255,255,.86)}
+.strip{text-shadow:0 1px 10px rgba(0,0,0,.8);display:flex;flex-direction:column;gap:12px;margin-top:26px;font-size:28px;font-weight:600;color:rgba(255,255,255,.86)}
 .strip span{display:flex;align-items:center;gap:10px}
 .strip span::before{content:"";${X('26px', C.orange)}}
 </style></head><body>
@@ -182,7 +184,7 @@ body{--tb:880px;background:${C.creme};font-family:Barlow,sans-serif;-webkit-font
 .brand .eyebrow{margin:0;padding-left:26px;border-left:2px solid rgba(42,59,53,.22)}
 .brand .eyebrow::before{display:none}
 .logo{width:116px;flex:none}
-.foot{position:absolute;left:72px;right:72px;bottom:380px;display:flex;justify-content:center}
+.foot{position:absolute;left:72px;right:72px;bottom:${BAS}px;display:flex;justify-content:center}
 .cta{display:inline-flex;align-items:center;gap:.45em;color:#fff;font:700 26px/1 BarlowC;text-transform:uppercase;letter-spacing:.05em;border:2px solid rgba(255,255,255,.72);border-radius:999px;padding:16px 24px;white-space:nowrap;background:rgba(17,38,31,.32);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 </style></head><body>
 <div class="phwrap"><img class="ph" src="${PHOTO(p.file)}" alt=""></div>
