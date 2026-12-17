@@ -194,6 +194,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ 'src/assets/fonts': 'assets/fonts' });
   eleventyConfig.addPassthroughCopy({ 'src/assets/video': 'assets/video' });
   eleventyConfig.addPassthroughCopy({ 'src/assets/img/favicon': 'assets/img/favicon' });
+  // grand X utilisé seulement comme masque CSS (filigrane des plaques « Nos cours ») : eleventy-img ne le voit pas
+  eleventyConfig.addPassthroughCopy({ 'src/assets/img/xm-mark-lg.png': 'assets/img/xm-mark-lg.png' });
   // robots.txt du pack : copié tel quel
   eleventyConfig.addPassthroughCopy('src/robots.txt');
 

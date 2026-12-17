@@ -257,7 +257,7 @@ ul{margin:0;padding:0;list-style:none}
 .stk-card{color:var(--c-fg)}.stk-copy,.stk-copy:hover{color:inherit;text-decoration:none}.stk-ph{cursor:pointer}
 .stk-card::after{content:"";position:absolute;inset:0;background:#0b1a15;opacity:calc(var(--cov) * .5);pointer-events:none}
 .stk-copy{container-type:inline-size;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:26px 36px 28px;position:relative;overflow:hidden;isolation:isolate}
-.stk-copy::before{content:"";position:absolute;z-index:-1;right:-14%;bottom:-34%;width:min(620px,86%);aspect-ratio:1;background:var(--c-fg);opacity:.07;transform:rotate(-8deg);-webkit-mask:url(../assets/xm-mark-lg.png) center/contain no-repeat;mask:url(../assets/xm-mark-lg.png) center/contain no-repeat;pointer-events:none}
+.stk-copy::before{content:"";position:absolute;z-index:-1;right:-14%;bottom:-34%;width:min(620px,86%);aspect-ratio:1;background:var(--c-fg);opacity:.07;transform:rotate(-8deg);-webkit-mask:url(/assets/img/xm-mark-lg.png) center/contain no-repeat;mask:url(/assets/img/xm-mark-lg.png) center/contain no-repeat;pointer-events:none}
 .stk-card.o .stk-copy::before{opacity:.1}
 .stk-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--c-line)}
 .stk-n{font:400 30px/1 var(--font-display);color:var(--c-acc);white-space:nowrap}
